@@ -71,6 +71,67 @@
       .replace(/(^-|-$)/g, "");
   }
 
+  const MONTH_NAMES = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+
+  // Build a human tenure label from "YYYY-MM" bounds. A null/empty `end`
+  // means "Present" and is computed live, so durations never go stale.
+  function formatDuration(start, end) {
+    if (!start) return "";
+    const [sy, sm] = String(start).split("-").map(Number);
+    if (!sy || !sm) return "";
+
+    let ey;
+    let em;
+    let endLabel;
+    if (!end) {
+      const now = new Date();
+      ey = now.getFullYear();
+      em = now.getMonth() + 1;
+      endLabel = "Present";
+    } else {
+      [ey, em] = String(end).split("-").map(Number);
+      endLabel = `${MONTH_NAMES[em - 1]} ${ey}`;
+    }
+
+    const startLabel = `${MONTH_NAMES[sm - 1]} ${sy}`;
+    let months = (ey - sy) * 12 + (em - sm) + 1;
+    if (months < 1) months = 1;
+    const years = Math.floor(months / 12);
+    const remMonths = months % 12;
+    const parts = [];
+    if (years) parts.push(`${years} yr${years > 1 ? "s" : ""}`);
+    if (remMonths) parts.push(`${remMonths} mo${remMonths > 1 ? "s" : ""}`);
+    const durationText = parts.join(" ");
+
+    return `${startLabel} – ${endLabel}${durationText ? ` · ${durationText}` : ""}`;
+  }
+
+  function youtubeId(url) {
+    const match = String(url || "").match(/embed\/([A-Za-z0-9_-]+)/);
+    return match ? match[1] : "";
+  }
+
+  function activateVideoFacade(facade) {
+    const embed = facade.getAttribute("data-embed");
+    if (!embed) return;
+    const container = facade.parentElement;
+    if (!container) return;
+
+    const iframe = document.createElement("iframe");
+    iframe.src = `${embed}${embed.includes("?") ? "&" : "?"}autoplay=1`;
+    iframe.title = facade.getAttribute("aria-label") || "Gameplay video";
+    iframe.loading = "lazy";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+
+    container.innerHTML = "";
+    container.appendChild(iframe);
+  }
+
   /* -------------------------------------------------------------------------
      Navigation
      ------------------------------------------------------------------------- */
@@ -173,29 +234,58 @@
   function renderActions(actions) {
     if (!actions || !actions.length) return "";
 
-    const downloadAction = actions.find((a) => a.type === "download");
-    const otherActions = actions.filter((a) => a.type !== "download");
-    const parts = [];
+    return (actions || [])
+      .map((action) => {
+        const link = String(action.link || "");
+        const external = link.startsWith("http");
+        // Résumé (and any external link) opens in a new tab so the
+        // portfolio stays put; mailto/tel stay in the same context.
+        const openNewTab = external || action.type === "resume";
+        const attrs = [];
+        if (openNewTab) attrs.push('target="_blank"', 'rel="noopener noreferrer"');
+        if (action.type === "download") attrs.push("download");
+        const attrStr = attrs.length ? ` ${attrs.join(" ")}` : "";
 
-    if (downloadAction) {
-      parts.push(`
-        <a href="${escapeAttr(downloadAction.link)}" class="btn-action" download>
-          <img src="${escapeAttr(downloadAction.icon)}" class="action-icon" alt="" loading="lazy" decoding="async" width="18" height="18">
-          ${escapeHtml(downloadAction.label)}
-        </a>`);
-    }
-
-    otherActions.forEach((action) => {
-      const external = action.link.startsWith("http");
-      const rel = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-      parts.push(`
-        <a href="${escapeAttr(action.link)}" class="btn-action"${rel}>
+        return `
+        <a href="${escapeAttr(action.link)}" class="btn-action"${attrStr}>
           <img src="${escapeAttr(action.icon)}" class="action-icon" alt="" loading="lazy" decoding="async" width="18" height="18">
           ${escapeHtml(action.label)}
-        </a>`);
-    });
+        </a>`;
+      })
+      .join("");
+  }
 
-    return parts.join("");
+  function renderImpact(items) {
+    return (items || [])
+      .map(
+        (item) => `
+      <div class="glass-card impact-card">
+        <div class="impact-value">${escapeHtml(item.value)}</div>
+        <div class="impact-label">${escapeHtml(item.label)}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderAbout(about) {
+    return (about?.body || [])
+      .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+      .join("");
+  }
+
+  function renderTestimonials(items) {
+    return (items || [])
+      .map((item) => {
+        const role = item.role
+          ? `<span class="testimonial-role">${escapeHtml(item.role)}</span>`
+          : "";
+        return `
+      <figure class="glass-card testimonial-card">
+        <blockquote>${escapeHtml(item.quote)}</blockquote>
+        <figcaption>${escapeHtml(item.name)}${role}</figcaption>
+      </figure>`;
+      })
+      .join("");
   }
 
   function renderSkillIcon(item) {
@@ -333,6 +423,32 @@
         achievementsList.innerHTML = renderDetailCards(homeData.key_achievements);
       }
 
+      if (homeData.hero?.availability) {
+        setText("hero-availability", homeData.hero.availability);
+      }
+
+      const impactGrid = document.getElementById("impact-grid");
+      const impactBlock = document.getElementById("impact-block");
+      if (impactGrid && homeData.impact_highlights?.length) {
+        impactGrid.innerHTML = renderImpact(homeData.impact_highlights);
+        if (impactBlock) impactBlock.hidden = false;
+      }
+
+      const aboutBody = document.getElementById("about-body");
+      const aboutBlock = document.getElementById("about-block");
+      if (aboutBody && homeData.about?.body?.length) {
+        aboutBody.innerHTML = renderAbout(homeData.about);
+        setText("about-heading", homeData.about.heading || "About");
+        if (aboutBlock) aboutBlock.hidden = false;
+      }
+
+      const testimonialsGrid = document.getElementById("testimonials-grid");
+      const testimonialsBlock = document.getElementById("testimonials-block");
+      if (testimonialsGrid && homeData.testimonials?.length) {
+        testimonialsGrid.innerHTML = renderTestimonials(homeData.testimonials);
+        if (testimonialsBlock) testimonialsBlock.hidden = false;
+      }
+
       isHomeLoaded = true;
     } catch (err) {
       console.error("Error loading home data:", err);
@@ -375,16 +491,19 @@
 
     let mediaContentHtml = "";
     if (proj.video) {
+      // Lightweight click-to-load facade: show a thumbnail + play button and
+      // only create the heavy YouTube iframe once the user asks for it.
+      const embedUrl = youtubeEmbedUrl(proj.video);
+      const videoId = youtubeId(proj.video);
+      const thumb = videoId
+        ? `<img class="yt-thumb" src="https://i.ytimg.com/vi/${escapeAttr(videoId)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">`
+        : "";
       mediaContentHtml = `
         <div class="video-media-container">
-          <iframe
-            src="${escapeAttr(youtubeEmbedUrl(proj.video))}"
-            title="${escapeAttr(proj.title)} gameplay video"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-          ${overlayHtml}
+          <button type="button" class="yt-facade" data-embed="${escapeAttr(embedUrl)}" aria-label="Play ${escapeAttr(proj.title)} gameplay video">
+            ${thumb}
+            <span class="yt-play-btn" aria-hidden="true"></span>
+          </button>
         </div>`;
     } else if (proj.image) {
       mediaContentHtml = `
@@ -428,10 +547,11 @@
       const html = (data.work_experience || [])
         .map((job) => {
           const projectsHtml = (job.projects || []).map(renderProjectCard).join("");
+          const durationText = formatDuration(job.start, job.end) || job.duration || "";
           return `
             <section class="company-block">
               <h2>${escapeHtml(job.company)}</h2>
-              <div class="project-role-text">${escapeHtml(job.role)} | ${escapeHtml(job.duration)}</div>
+              <div class="project-role-text">${escapeHtml(job.role)} | ${escapeHtml(durationText)}</div>
               <div class="company-project-grid">
                 ${projectsHtml}
               </div>
@@ -440,6 +560,12 @@
         .join("");
 
       timelineContainer.innerHTML = html;
+
+      timelineContainer.addEventListener("click", (event) => {
+        const facade = event.target.closest(".yt-facade");
+        if (facade) activateVideoFacade(facade);
+      });
+
       isProjectsLoaded = true;
     } catch (err) {
       console.error("Error loading projects:", err);

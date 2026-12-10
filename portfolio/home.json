@@ -4,12 +4,28 @@
     "title": "Head of Engineering | Game Development",
     "summary": "Engineering leader with 17+ years shipping 15+ games across console, PC, and mobile. Driving technical strategy, LiveOps-ready architecture, and predictable delivery across Engineering, Design, and Art, while owning budgeting, resource planning, and production stability. Recent wins include AI-accelerated pipelines, contract expansions, and on-time Steam releases.",
     "profile_img": "images/profile.webp",
+    "availability": "Open to Head of Engineering / Engineering Director roles — Bangalore or remote",
     "stats": [
       { "label": "Years Experience", "value": "17+" },
       { "label": "Shipped Titles", "value": "15+" },
       { "label": "Engineers Led", "value": "10+" }
     ]
   },
+  "about": {
+    "heading": "About",
+    "body": [
+      "I'm an engineering leader who has spent 17+ years taking games from prototype to store shelf across PlayStation, PC, mobile, and web. Today I head engineering for a games studio, owning technical strategy, delivery, and the health of the teams that build the work.",
+      "My focus is turning creative ambition into predictable delivery: LiveOps-ready architecture, clear scope and priorities, and engineering practices that scale. I lead across Engineering, Design, and Art, and I own the unglamorous parts too — budgeting, resource planning, hiring, career ladders, and production stability.",
+      "Recently I've been building AI-assisted pipelines that measurably accelerate production, making pragmatic engine bets (Unity, Unreal, Godot) against cost and timeline, and mentoring engineers into the next generation of technical leaders."
+    ]
+  },
+  "impact_highlights": [
+    { "value": "100-title", "label": "Contract expansion unlocked via a 10-game Godot proof phase" },
+    { "value": "~40%", "label": "Faster gameplay iteration from GAS + Lyra R&D on Radiant Dark" },
+    { "value": "Zero", "label": "Failed deliveries on the Hands of Victory Steam demo" },
+    { "value": "15+", "label": "Commercial titles shipped across console, PC & mobile" }
+  ],
+  "testimonials": [],
   "key_achievements": [
     {
       "title": "100-Title Contract Expansion",

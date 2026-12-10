@@ -37,8 +37,14 @@
     <meta name="twitter:image" content="https://prakashangappan.com/images/profile.webp" />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
     <link rel="preload" href="images/profile.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
+    <noscript>
+      <style>
+        #loading-overlay { display: none !important; }
+      </style>
+    </noscript>
 
     <script type="application/ld+json">
       {
@@ -86,9 +92,18 @@
       <section id="home" class="page-section" aria-labelledby="hero-name">
         <div class="hero">
           <div class="hero-text">
-            <h1 id="hero-name"></h1>
-            <p id="hero-title"></p>
-            <p id="hero-summary"></p>
+            <p id="hero-availability" class="hero-availability">
+              Open to Head of Engineering / Engineering Director roles — Bangalore or remote
+            </p>
+            <h1 id="hero-name">Prakash Angappan</h1>
+            <p id="hero-title">Head of Engineering | Game Development</p>
+            <p id="hero-summary">
+              Engineering leader with 17+ years shipping 15+ games across console, PC, and mobile.
+              Driving technical strategy, LiveOps-ready architecture, and predictable delivery across
+              Engineering, Design, and Art, while owning budgeting, resource planning, and production
+              stability. Recent wins include AI-accelerated pipelines, contract expansions, and on-time
+              Steam releases.
+            </p>
             <div id="hero-stats" class="stats" aria-label="Career highlights"></div>
           </div>
           <img
@@ -101,6 +116,20 @@
             fetchpriority="high"
             decoding="async"
           />
+        </div>
+
+        <div class="section-block" id="impact-block" hidden>
+          <div class="section-divider">
+            <h2>Impact at a Glance</h2>
+          </div>
+          <div id="impact-grid" class="impact-grid"></div>
+        </div>
+
+        <div class="section-block" id="about-block" hidden>
+          <div class="section-divider">
+            <h2 id="about-heading">About</h2>
+          </div>
+          <div id="about-body" class="about-body glass-card"></div>
         </div>
 
         <div class="section-block">
@@ -129,6 +158,13 @@
             <h2>Technical Skills</h2>
           </div>
           <div id="tech-grid" class="tech-grid"></div>
+        </div>
+
+        <div class="section-block" id="testimonials-block" hidden>
+          <div class="section-divider">
+            <h2>What Colleagues Say</h2>
+          </div>
+          <div id="testimonials-grid" class="testimonials-grid"></div>
         </div>
 
         <section id="contact" aria-labelledby="contact-heading">

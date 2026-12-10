@@ -283,6 +283,139 @@ button:focus-visible,
   text-align: center;
 }
 
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--space-sm);
+  padding: 5px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+}
+
+.hero-availability::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(46, 204, 113, 0.8);
+}
+
+.hero-availability:empty {
+  display: none;
+}
+
+/* =============================================================================
+   Impact highlights
+   ============================================================================= */
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: var(--space-md);
+}
+
+.impact-card {
+  padding: 22px 20px;
+  background: var(--card-bg-strong);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 12px rgba(46, 204, 113, 0.12);
+  text-align: center;
+}
+
+.impact-value {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.impact-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* =============================================================================
+   About / leadership
+   ============================================================================= */
+
+.about-body {
+  padding: 24px 26px;
+  background: var(--card-bg-strong);
+  border: 1px solid var(--accent-border);
+}
+
+.about-body p {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* =============================================================================
+   Testimonials
+   ============================================================================= */
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: var(--space-md);
+}
+
+.testimonial-card {
+  padding: 22px 24px;
+  background: var(--card-bg-strong);
+  border: 1px solid var(--accent-border);
+  margin: 0;
+}
+
+.testimonial-card blockquote {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.testimonial-card blockquote::before {
+  content: "\201C";
+  color: var(--accent);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-right: 2px;
+  line-height: 0;
+  vertical-align: -0.2em;
+}
+
+.testimonial-card figcaption {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.testimonial-role {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
 /* =============================================================================
    Section titles
    ============================================================================= */
@@ -683,6 +816,68 @@ button:focus-visible,
   border: none;
 }
 
+/* Click-to-load YouTube facade */
+.yt-facade {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: block;
+  background: #000;
+  overflow: hidden;
+}
+
+.yt-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.yt-facade:hover .yt-thumb,
+.yt-facade:focus-visible .yt-thumb {
+  transform: scale(1.04);
+  opacity: 0.85;
+}
+
+.yt-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 23, 42, 0.82);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.yt-play-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent var(--accent);
+}
+
+.yt-facade:hover .yt-play-btn,
+.yt-facade:focus-visible .yt-play-btn {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.yt-facade:hover .yt-play-btn::before,
+.yt-facade:focus-visible .yt-play-btn::before {
+  border-color: transparent transparent transparent #0f172a;
+}
+
 .media-overlay {
   position: absolute;
   inset: 0;
@@ -840,6 +1035,14 @@ button:focus-visible,
 }
 
 #contact-intro {
+  max-width: 44rem;
+  margin: 0 0 var(--space-md);
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+#contact-intro:empty {
   display: none;
 }
 
@@ -937,7 +1140,8 @@ button:focus-visible,
   }
 
   .skills-grid,
-  #management-grid {
+  #management-grid,
+  .impact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -992,7 +1196,8 @@ button:focus-visible,
 }
 
 @media (max-width: 768px) {
-  .tech-grid {
+  .tech-grid,
+  .testimonials-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1019,7 +1224,8 @@ button:focus-visible,
 
   .featured-grid,
   .skills-grid,
-  #management-grid {
+  #management-grid,
+  .impact-grid {
     grid-template-columns: 1fr;
   }
 

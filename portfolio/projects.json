@@ -3,7 +3,8 @@
     {
       "company": "iXie Gaming by Indium",
       "role": "Head of Engineering - Gaming",
-      "duration": "Jan 2025 - Present (1 Year 6 months)",
+      "start": "2025-01",
+      "end": null,
       "projects": [
         {
           "title": "BharatRun",
@@ -83,7 +84,8 @@
     {
       "company": "VoidPeak Games",
       "role": "Lead Programmer",
-      "duration": "Dec 2020 - Dec 2024 ( 4 Years )",
+      "start": "2020-12",
+      "end": "2024-12",
       "projects": [
         {
           "title": "Radiant Dark",
@@ -97,8 +99,7 @@
             "Contributed to game and level design while owning combat systems architecture.",
             "Architected the Unreal technical foundation for large-scale combat encounters.",
             "Led GAS + Lyra R&D that cut gameplay feature iteration time by ~40%."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         },
         {
           "title": "The Last Bastion",
@@ -119,7 +120,8 @@
     {
       "company": "Tentworks Interactive",
       "role": "Lead Game Developer",
-      "duration": "Jan 2019 - Nov 2020 ( 1 Year 11 months )",
+      "start": "2019-01",
+      "end": "2020-11",
       "projects": [
         {
           "title": "City Block Builder",
@@ -141,7 +143,8 @@
     {
       "company": "Learning Yogi",
       "role": "Senior Game Developer",
-      "duration": "May 2018 - Oct 2018 ( 6 months )",
+      "start": "2018-05",
+      "end": "2018-10",
       "projects": [
         {
           "title": "Atlas Mission",
@@ -164,7 +167,8 @@
     {
       "company": "Aavega Interactive",
       "role": "Lead Game Developer",
-      "duration": "Oct 2014 - Jan 2018 ( 3 Years 4 months )",
+      "start": "2014-10",
+      "end": "2018-01",
       "projects": [
         {
           "title": "Jolly Rogers Pirates Rumble",
@@ -194,8 +198,7 @@
             "Contributed to the game design and technical design.",
             "Developed the Boss AI and collectible systems.",
             "Balanced mobile performance while maintaining high-quality visual effects."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         },
         {
           "title": "Jallikattu Run 2",
@@ -206,8 +209,7 @@
           "desc": "A cultural endless runner based on the South Indian sport Jallikattu. Play as a bull and survive by dodging obstacles.",
           "tasks": [
             "Designed and implemented the in-game shop."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         },
         {
           "title": "Spell Easy",
@@ -222,15 +224,15 @@
           "tasks": [
             "Architected the UI system and integrated game audio.",
             "Ensured smooth cross-platform deployment on both Android and iOS."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         }
       ]
     },
     {
       "company": "Dhruva Interactive",
       "role": "Game Programmer",
-      "duration": "Apr 2013 - Aug 2014 ( 1 Year 5 months )",
+      "start": "2013-04",
+      "end": "2014-08",
       "projects": [
         {
           "title": "Captain Sharky",
@@ -245,15 +247,15 @@
           "tasks": [
             "Architected a generic profile system shared across the entire application suite.",
             "Developed platforming mechanics for a side-scrolling mini-game."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         }
       ]
     },
     {
       "company": "Gameshastra Solutions",
       "role": "Group Lead",
-      "duration": "Apr 2007 - Sept 2012 ( 5 Years 6 months )",
+      "start": "2007-04",
+      "end": "2012-09",
       "projects": [
         {
           "title": "Kite Fight",
@@ -265,8 +267,7 @@
           "tasks": [
             "Implemented an interactive UI.",
             "Developed balloon-popping logic."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         },
         {
           "title": "Cart Kings",
@@ -281,8 +282,7 @@
           "tasks": [
             "Contributed to the game design, level design, and technical design.",
             "Implemented power-ups in the game."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         },
         {
           "title": "Desi Adda",
@@ -295,8 +295,7 @@
             "Developed the rhythm-based dance mini-game logic.",
             "Integrated all mini-games into a single release package.",
             "Received the 'Best Performer Award' for contributions."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         },
         {
           "title": "Etch A Sketch",
@@ -307,8 +306,7 @@
           "desc": "A nostalgic puzzle-platformer based on Etch A Sketch mechanics.",
           "tasks": [
             "Implemented collectible systems and contributed to the level design."
-          ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          ]
         }
       ]
     }

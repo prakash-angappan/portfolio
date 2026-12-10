@@ -1,0 +1,18 @@
+{
+  "name": "Prakash Angappan — Head of Engineering",
+  "short_name": "Prakash A.",
+  "description": "Head of Engineering in Game Development — 17+ years leading teams and shipping 15+ commercial titles across PC, Console, Mobile, and Web.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -650,6 +650,12 @@
     const logo = job.logo
       ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" width="96" height="40" decoding="async">`
       : "";
+    const companyKey = String(job.company || "").toLowerCase();
+    const logoClass = /ixie|voidpeak|tentworks|learning yogi|aavega/.test(companyKey)
+      ? " logo-wide"
+      : /dhruva|gameshastra/.test(companyKey)
+        ? " logo-mark"
+        : "";
     const projects = job.projects || [];
     const solo = projects.length === 1;
     const projectBlock = solo
@@ -661,7 +667,7 @@
             </div>`;
 
     return `
-      <section class="company-panel${open ? " is-open" : ""}" id="company-${slug}" data-active="">
+      <section class="company-panel${logoClass}${open ? " is-open" : ""}" id="company-${slug}" data-active="">
         <h2>
         <button type="button" class="company-toggle" aria-expanded="${open ? "true" : "false"}" aria-controls="company-body-${slug}">
           <span class="company-toggle-copy">

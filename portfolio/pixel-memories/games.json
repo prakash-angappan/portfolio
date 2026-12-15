@@ -10,8 +10,7 @@
         { "id": "library", "title": "PC games and multiplayer" }
       ]
     },
-    { "id": "console", "title": "Console Games" },
-    { "id": "handheld", "title": "Handheld Games" }
+    { "id": "console", "title": "Console & Handheld Games" }
   ],
   "play_together": {
     "title": "Let's Play Together!",
@@ -123,6 +122,6 @@
     { "id": "resident-evil", "title": "Resident Evil", "category": "console", "franchise": "Resident Evil" },
     { "id": "wii-tennis", "title": "Nintendo Wii Tennis", "category": "console" },
 
-    { "id": "god-of-war-chains", "title": "God of War: Chains of Olympus", "category": "handheld", "franchise": "God of War" }
+    { "id": "god-of-war-chains", "title": "God of War: Chains of Olympus", "category": "console", "franchise": "God of War" }
   ]
 }

@@ -34,7 +34,7 @@
 
   function setText(id, value) {
     const el = document.getElementById(id);
-    if (el) el.textContent = value ?? "";
+    if (el) el.textContent = applyCareerYears(value);
   }
 
   function showLoadError(message) {
@@ -71,57 +71,96 @@
       .replace(/(^-|-$)/g, "");
   }
 
+  function careerYearsLabel() {
+    const now = new Date();
+    let years = now.getFullYear() - 2007;
+    if (now.getMonth() < 3) years -= 1;
+    return `${Math.max(years, 0)}+`;
+  }
+
+  function applyCareerYears(value) {
+    return String(value ?? "").replaceAll("{{years}}", careerYearsLabel());
+  }
+
+  const MONTH_NAMES = {
+    jan: "January", feb: "February", mar: "March", apr: "April",
+    may: "May", jun: "June", jul: "July", aug: "August",
+    sep: "September", sept: "September", oct: "October",
+    nov: "November", dec: "December",
+  };
+
+  function expandMonths(text) {
+    return String(text || "").replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\b/g, (month) => MONTH_NAMES[month.toLowerCase()]);
+  }
+
+  function splitDuration(duration) {
+    const pieces = String(duration || "").split("·");
+    const range = expandMonths(pieces[0].trim()).replace(/\s*[–—-]\s*/g, " to ");
+    let tenure = pieces.slice(1).join(" ").trim();
+    tenure = tenure
+      .replace(/\bmonths\b/gi, "Months")
+      .replace(/\byears\b/gi, "Years")
+      .replace(/\byear\b/gi, "Year");
+    if (tenure && !/experience/i.test(tenure)) tenure = `${tenure} Experience`;
+    return { range, tenure };
+  }
+
+  function platformSummary(projects) {
+    if (!projects.length) return "";
+    if (projects.length === 1) {
+      return (projects[0].platforms || []).map((platform) => platform.name).filter(Boolean).join(", ");
+    }
+    const order = [];
+    const seen = new Set();
+    const add = (name) => {
+      if (!name || seen.has(name)) return;
+      seen.add(name);
+      order.push(name);
+    };
+    projects.forEach((project) => {
+      (project.platforms || []).forEach((platform) => {
+        const name = platform.name || "";
+        if (name === "Android" || name === "iOS") add("Mobile");
+        else if (name === "PC-Steam" || name === "Steam") add("PC-Steam");
+        else if (name === "PC") add("PC");
+        else if (name === "HTML5" || name === "Web") add("Web");
+        else if (/PS|PSP|Xbox|Switch/i.test(name)) add("Console");
+        else add(name);
+      });
+    });
+    return order.join(", ");
+  }
+
+  function releasedLine(projects) {
+    const released = (projects || []).filter((project) => project.released === true);
+    const games = released.length === 1 ? "1 Released Game" : `${released.length} Released Games`;
+    const platforms = platformSummary(released);
+    return platforms ? `${games} | ${platforms}` : games;
+  }
+
   /* -------------------------------------------------------------------------
      Navigation
      ------------------------------------------------------------------------- */
 
-  function showPage(pageId) {
-    const targetId = pageId === "contact" ? "home" : pageId;
+  const PAGE_TITLES = {
+    home: "Prakash Angappan | Head of Engineering | Game Development",
+    projects: "Projects | Prakash Angappan",
+    contact: "Contact | Prakash Angappan",
+  };
 
-    document.querySelectorAll(".page-section").forEach((section) => {
-      section.classList.add("is-hidden");
-      section.style.display = "none";
-    });
+  let pendingProjectTitle = null;
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.classList.remove("active");
-      btn.removeAttribute("aria-current");
-    });
-
-    const page = document.getElementById(targetId);
-    if (!page) return;
-
-    page.classList.remove("is-hidden");
-    page.style.display = "block";
-
-    const btn = document.getElementById(`btn-${pageId === "contact" ? "contact" : targetId}`);
-    if (btn) {
-      btn.classList.add("active");
-      btn.setAttribute("aria-current", "page");
-    }
-
-    if (pageId !== "contact") {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-    window.history.pushState(null, "", `#${pageId}`);
-
-    if (targetId === "home" && !isHomeLoaded) loadHomeData();
-    if (targetId === "projects" && !isProjectsLoaded) loadProjectsData();
+  function focusHeading(page, pageId) {
+    const heading =
+      pageId === "contact"
+        ? document.getElementById("contact-heading")
+        : page.querySelector("h1");
+    if (!heading) return;
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
   }
 
-  function goToContact() {
-    showPage("contact");
-    window.setTimeout(() => {
-      const contactSection = document.getElementById("contact");
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 50);
-  }
-
-  function navigateToProject(projectTitle) {
-    showPage("projects");
-
+  function scrollToProject(projectTitle) {
     if (projectScrollTimer) {
       clearInterval(projectScrollTimer);
       projectScrollTimer = null;
@@ -132,26 +171,84 @@
 
     projectScrollTimer = setInterval(() => {
       attempts += 1;
-      const target =
-        document.getElementById(`project-${slug}`) ||
-        Array.from(document.querySelectorAll(".project-card h3")).find(
-          (el) => el.textContent === projectTitle
-        );
-
+      const target = document.getElementById(`project-${slug}`);
       if (target) {
         clearInterval(projectScrollTimer);
         projectScrollTimer = null;
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-        const card = target.closest(".project-card");
-        if (card) {
-          card.classList.add("is-highlighted");
-          window.setTimeout(() => card.classList.remove("is-highlighted"), 2000);
+        pendingProjectTitle = null;
+        const panel = target.closest(".company-panel");
+        if (panel) {
+          openCompany(panel, true);
+          if (target.classList.contains("project-solo")) {
+            window.setTimeout(() => {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 400);
+          } else {
+            selectProject(panel, slug, { force: true, scroll: true });
+          }
         }
       } else if (attempts > 50) {
         clearInterval(projectScrollTimer);
         projectScrollTimer = null;
+        pendingProjectTitle = null;
       }
     }, 100);
+  }
+
+  function showPage(pageId, options = {}) {
+    const targetId = pageId === "contact" ? "home" : pageId;
+
+    document.querySelectorAll(".page-section").forEach((section) => {
+      section.classList.add("is-hidden");
+      section.style.display = "none";
+    });
+
+    document.querySelectorAll(".nav-link[data-page]").forEach((link) => {
+      const active = link.dataset.page === pageId;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+
+    const page = document.getElementById(targetId);
+    if (!page) return;
+
+    page.classList.remove("is-hidden");
+    page.style.display = "block";
+    document.title = PAGE_TITLES[pageId] || PAGE_TITLES.home;
+    document.body.classList.remove("view-home", "view-projects", "view-contact");
+    document.body.classList.add(`view-${pageId === "projects" || pageId === "contact" ? pageId : "home"}`);
+
+    if (!options.fromHash && location.hash !== `#${pageId}`) {
+      location.hash = pageId;
+      return;
+    }
+
+    if (pendingProjectTitle && pageId === "projects") {
+      scrollToProject(pendingProjectTitle);
+    } else if (pageId === "contact") {
+      window.setTimeout(() => {
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    } else {
+      const scrollTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTop();
+      window.requestAnimationFrame(scrollTop);
+    }
+
+    if (!options.skipFocus) focusHeading(page, pageId);
+
+    if (targetId === "home" && !isHomeLoaded) loadHomeData();
+    if (targetId === "projects" && !isProjectsLoaded) loadProjectsData();
+  }
+
+  function navigateToProject(projectTitle) {
+    pendingProjectTitle = projectTitle;
+    if (location.hash === "#projects") {
+      showPage("projects", { fromHash: true });
+    } else {
+      location.hash = "projects";
+    }
   }
 
   /* -------------------------------------------------------------------------
@@ -162,8 +259,8 @@
     return (stats || [])
       .map(
         (stat) => `
-      <div class="glass-card stat">
-        <div class="stat-number">${escapeHtml(stat.value)}</div>
+      <div class="stat">
+        <div class="stat-number">${escapeHtml(applyCareerYears(stat.value))}</div>
         <div class="stat-label">${escapeHtml(stat.label)}</div>
       </div>`
       )
@@ -200,7 +297,7 @@
 
   function renderSkillIcon(item) {
     if (item.icon) {
-      return `<img src="${escapeAttr(item.icon)}" alt="${escapeAttr(item.name)}" loading="lazy" decoding="async" width="48" height="48">`;
+      return `<img src="${escapeAttr(item.icon)}" alt="" loading="lazy" decoding="async" width="48" height="48">`;
     }
     const abbr = escapeHtml(item.abbr || item.name.slice(0, 3));
     return `<span class="skill-icon-fallback" aria-hidden="true">${abbr}</span>`;
@@ -223,10 +320,10 @@
           .join("");
 
         return `
-          <div class="glass-card tech-card">
-            <div class="dialog-title-box">${escapeHtml(category.title)}</div>
+          <section class="tech-card">
+            <h3 class="skill-group-title">${escapeHtml(category.title)}</h3>
             <div class="skills-container">${itemsHtml}</div>
-          </div>`;
+          </section>`;
       })
       .join("");
   }
@@ -237,7 +334,7 @@
       : "";
 
     return `
-      <article class="detail-card glass-card">
+      <article class="detail-card">
         <div class="project-header-row">
           <div class="header-left-group">
             <h3>${escapeHtml(item.title)}</h3>
@@ -252,12 +349,40 @@
     return (items || []).map(renderDetailCard).join("");
   }
 
+  const LINE_ICONS = {
+    user: '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2c.8-3.1 3.1-4.6 6.5-4.6s5.7 1.5 6.5 4.6"/>',
+    users: '<circle cx="9" cy="9" r="2.3"/><circle cx="16" cy="10" r="1.9"/><path d="M4.6 18.4c.6-2.5 2.3-3.7 4.4-3.7s3.8 1.2 4.4 3.7"/><path d="M13.8 14.8c1.5-.2 2.9.5 3.6 2.5"/>',
+    shield: '<path d="M12 3.6 18.8 6.2v5.1c0 4-2.7 6.9-6.8 8.6-4.1-1.7-6.8-4.6-6.8-8.6V6.2L12 3.6z"/>',
+    cycle: '<path d="M19 8.2A7 7 0 0 0 7.2 6.2"/><path d="M5 15.8A7 7 0 0 0 16.8 17.8"/><path d="M19 4.8v3.6h-3.6M5 19.2v-3.6h3.6"/>',
+    release: '<path d="M4.8 9.2h14.4v9.2H4.8z"/><path d="M4.8 12.6h14.4M12 9.2V5.4M9.4 7.2 12 5l2.6 2.2"/>',
+    budget: '<path d="M5 7.5h14v9H5z"/><path d="M8 7.5V6.2A1.8 1.8 0 0 1 9.8 4.4h4.4A1.8 1.8 0 0 1 16 6.2v1.3M12 10.2v4.2M10.4 11.4h2.6a1.3 1.3 0 0 1 0 2.6H11"/>',
+    nodes: '<circle cx="6" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="17" r="2"/><path d="M8 8.6h8M7.4 9.6l3.4 5.6M16.6 9.6l-3.4 5.6"/>',
+    trend: '<path d="M4.5 16.5 9.2 11l3.2 3.2 6.6-7.2"/><path d="M14.2 7h4.8v4.8"/>',
+    checklist: '<path d="M9 7.2h9.5M9 12h9.5M9 16.8h9.5"/><path d="m4.6 7.2 1.2 1.2 2-2.2M4.6 12l1.2 1.2 2-2.2M4.6 16.8l1.2 1.2 2-2.2"/>',
+  };
+
+  function lineIcon(name, className) {
+    const paths = LINE_ICONS[name] || LINE_ICONS.user;
+    return `<svg class="${className}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
+
+  const COMPETENCY_ICONS = {
+    "Team Building & Mentorship": "users",
+    "LiveOps & Release Mgmt": "release",
+    "Budgeting & Resources": "budget",
+    "Cross Functional Leadership": "nodes",
+    "Career Progression & OKRs": "trend",
+    "Scope & Priority Planning": "checklist",
+    "Agile / Scrum": "cycle",
+    "Risk & Production Stability": "shield",
+  };
+
   function renderBadgeGrid(items) {
     return (items || [])
       .map(
         (item) => `
-      <div class="glass-card mgmt-badge">
-        <img src="${escapeAttr(item.icon)}" alt="" class="mgmt-badge-icon" loading="lazy" decoding="async" width="36" height="36">
+      <div class="mgmt-badge">
+        ${lineIcon(COMPETENCY_ICONS[item.name] || "user", "mgmt-badge-icon")}
         <span class="mgmt-text-label">${escapeHtml(item.name)}</span>
       </div>`
       )
@@ -303,8 +428,9 @@
       if (statsContainer) statsContainer.innerHTML = renderStats(homeData.hero?.stats);
 
       const introEl = document.getElementById("contact-intro");
-      if (introEl && contactData.contact?.intro) {
-        introEl.textContent = contactData.contact.intro;
+      if (introEl) {
+        const intro = contactData.contact?.intro || contactData.contact?.location || "";
+        introEl.textContent = intro;
       }
 
       const actionRow = document.getElementById("action-row");
@@ -339,6 +465,9 @@
       showLoadError("Unable to load portfolio content. Please refresh the page.");
     } finally {
       hideLoader();
+      if (location.hash === "#contact") {
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
   }
 
@@ -346,77 +475,242 @@
      Projects
      ------------------------------------------------------------------------- */
 
-  function renderProjectCard(proj) {
-    const title = escapeHtml(proj.title);
-    const slug = projectSlug(proj.title);
-    const hasRealLink = proj.link && proj.link.url && proj.link.url !== "#";
-    const overlayHtml = hasRealLink
-      ? `<div class="media-overlay">
-           <a href="${escapeAttr(proj.link.url)}" target="_blank" rel="noopener noreferrer" class="hover-action-btn">
-             View on ${escapeHtml(proj.link.label)}
-           </a>
-         </div>`
-      : "";
+  function youtubeId(url) {
+    const match = String(url || "").match(/\/embed\/([^?&/]+)/);
+    return match ? match[1] : "";
+  }
 
-    const teamTag = proj.team_size
-      ? `<span class="team-badge-inline">${escapeHtml(proj.team_size)}</span>`
-      : "";
+  function projectLink(proj) {
+    if (proj.link && proj.link.url && proj.link.url !== "#") return proj.link;
+    const id = youtubeId(proj.video);
+    if (!id) return null;
+    return { label: proj.link?.label || "YouTube", url: `https://www.youtube.com/watch?v=${id}` };
+  }
 
-    const engineIcon = proj.icon
-      ? `<div class="compact-tech-badge"><img src="${escapeAttr(proj.icon)}" title="${escapeAttr(proj.engine)}" alt="${escapeAttr(proj.engine)}" loading="lazy" decoding="async" width="36" height="36"></div>`
-      : "";
+  function isYoutubeLink(link) {
+    return Boolean(link && /(?:youtube\.com|youtu\.be)/i.test(link.url || ""));
+  }
 
-    const platformIcons = (proj.platforms || [])
-      .map(
-        (plat) =>
-          `<div class="compact-tech-badge"><img src="${escapeAttr(plat.icon)}" title="${escapeAttr(plat.name)}" alt="${escapeAttr(plat.name)}" loading="lazy" decoding="async" width="36" height="36"></div>`
-      )
-      .join("");
+  function outboundLink(proj) {
+    const link = projectLink(proj);
+    if (!link || (youtubeId(proj.video) && isYoutubeLink(link))) return "";
+    return `<a class="project-outbound" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">View on ${escapeHtml(link.label)}</a>`;
+  }
 
-    let mediaContentHtml = "";
-    if (proj.video) {
-      mediaContentHtml = `
-        <div class="video-media-container">
-          <iframe
-            src="${escapeAttr(youtubeEmbedUrl(proj.video))}"
-            title="${escapeAttr(proj.title)} gameplay video"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-          ${overlayHtml}
-        </div>`;
-    } else if (proj.image) {
-      mediaContentHtml = `
-        <div class="image-media-container">
-          <img class="media-banner" src="${escapeAttr(proj.image)}" alt="${escapeAttr(proj.title)}" loading="lazy" decoding="async" width="960" height="540">
-          ${overlayHtml}
-        </div>`;
+  function trailerButton(proj, extraClass = "") {
+    const videoId = youtubeId(proj.video);
+    if (!videoId) return "";
+    const poster = proj.image
+      ? proj.image
+      : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    const classes = extraClass ? `trailer-launch ${extraClass}` : "trailer-launch";
+    return `<button type="button" class="${classes}" data-embed="${escapeAttr(youtubeEmbedUrl(proj.video))}" data-title="${escapeAttr(proj.title)} gameplay video" aria-label="Play ${escapeAttr(proj.title)} trailer">
+            <img src="${escapeAttr(poster)}" alt="" loading="lazy" decoding="async" width="480" height="270">
+            <span class="trailer-launch-label" aria-hidden="true"></span>
+          </button>`;
+  }
+
+  function projectArt(proj) {
+    if (proj.image) {
+      return `<img class="project-art" src="${escapeAttr(proj.image)}" alt="" loading="lazy" decoding="async" width="240" height="135">`;
     }
+    const id = youtubeId(proj.video);
+    if (id) {
+      return `<img class="project-art" src="https://i.ytimg.com/vi/${escapeAttr(id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="240" height="135">`;
+    }
+    const initials = escapeHtml(String(proj.title || "").slice(0, 2));
+    return `<span class="project-art project-art-fallback" aria-hidden="true">${initials}</span>`;
+  }
 
-    const tasksHtml = (proj.tasks || [])
-      .map((task) => `<li>${escapeHtml(task)}</li>`)
-      .join("");
+  function renderProjectChip(proj) {
+    const slug = projectSlug(proj.title);
+    return `
+      <button type="button" class="project-chip" id="project-${slug}" data-slug="${escapeAttr(slug)}" aria-pressed="false">
+        ${projectArt(proj)}
+        <span class="project-chip-name">${escapeHtml(proj.title)}</span>
+      </button>`;
+  }
+
+  function renderProjectDetail(proj, role, showTasks = true, showRole = true) {
+    const platforms = (proj.platforms || []).map((plat) => plat.name).filter(Boolean);
+    const tasks = (proj.tasks || []).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
+    const trailerMarkup = trailerButton(proj);
+    const trailer = trailerMarkup ? `<div class="detail-trailer">${trailerMarkup}</div>` : "";
+    const team = showRole && proj.team_size
+      ? `<p class="detail-meta"><span>Team</span> ${escapeHtml(proj.team_size)}</p>`
+      : "";
 
     return `
-      <article class="project-card" id="project-${slug}">
-        <div class="project-media-wrapper">${mediaContentHtml}</div>
-        <div class="project-info">
-          <div class="project-header-row">
-            <div class="header-left-group">
-              <h3>${title}</h3>
-              ${teamTag}
-              <span class="header-pipe" aria-hidden="true">|</span>
-              ${engineIcon}
-              ${platformIcons}
-            </div>
-          </div>
-          <p class="project-description">${escapeHtml(proj.desc)}</p>
-          <div class="contribution-section">
-            <ul class="glowing-tasks-list">${tasksHtml}</ul>
-          </div>
+      ${trailer}
+      <div class="detail-copy">
+        <h3>${escapeHtml(proj.title)}</h3>
+        ${platforms.length ? `<p class="detail-meta"><span>Platform</span> ${escapeHtml(platforms.join(", "))}</p>` : ""}
+        ${proj.engine ? `<p class="detail-meta"><span>Technology</span> ${escapeHtml(proj.engine)}</p>` : ""}
+        ${showRole && role ? `<p class="detail-meta"><span>Role</span> ${escapeHtml(role)}</p>` : ""}
+        ${team}
+        ${proj.desc ? `<p class="project-description">${escapeHtml(proj.desc)}</p>` : ""}
+        ${showTasks && tasks ? `<div class="contribution-section"><p class="detail-label">Key contributions</p><ul class="glowing-tasks-list">${tasks}</ul></div>` : ""}
+        ${outboundLink(proj)}
+      </div>`;
+  }
+
+  function openCompany(panel, open) {
+    if (!panel) return;
+    if (open) {
+      panel.parentElement?.querySelectorAll(".company-panel.is-open").forEach((other) => {
+        if (other !== panel) openCompany(other, false);
+      });
+    }
+    panel.classList.toggle("is-open", open);
+    const toggle = panel.querySelector(".company-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    const body = panel.querySelector(".company-body");
+    if (body) body.inert = !open;
+  }
+
+  function renderResponsibility(item) {
+    const parts = String(item).split(/\s+[–—-]\s+/);
+    if (parts.length < 2) return `<li>${escapeHtml(item)}</li>`;
+    const title = parts.shift();
+    return `<li><strong>${escapeHtml(title)}:</strong> ${escapeHtml(parts.join(" "))}</li>`;
+  }
+
+  function selectProject(panel, slug, options = {}) {
+    const same = panel.dataset.active === slug && panel.classList.contains("has-selection");
+    panel.querySelectorAll(".project-chip").forEach((chip) => {
+      const selected = !same && chip.dataset.slug === slug;
+      chip.classList.toggle("is-selected", selected);
+      chip.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+
+    if (same && !options.force) {
+      panel.classList.remove("has-selection");
+      panel.dataset.active = "";
+      return;
+    }
+
+    const proj = panel._projects?.get(slug);
+    const detail = panel.querySelector(".project-detail-inner");
+    if (!proj || !detail) return;
+    detail.innerHTML = renderProjectDetail(
+      proj.project,
+      proj.role,
+      panel.dataset.showTasks !== "false",
+      panel.dataset.showRole !== "false"
+    );
+    bindTrailers(detail);
+    panel.dataset.active = slug;
+    panel.classList.add("has-selection");
+    if (options.scroll) {
+      window.setTimeout(() => {
+        detail.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 400);
+    }
+  }
+
+  function renderSoloProject(proj, role, showTasks, showRole = true) {
+    const slug = projectSlug(proj.title);
+    const tasks = (proj.tasks || []).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
+    const trailer = trailerButton(proj, "project-solo-trailer");
+    const art = trailer || projectArt(proj);
+    const team = showRole && proj.team_size
+      ? `<p class="detail-meta"><span>Team</span> ${escapeHtml(proj.team_size)}</p>`
+      : "";
+
+    return `
+      <article class="project-solo" id="project-${slug}">
+        <div class="project-solo-art">
+          ${art}
+        </div>
+        <div class="project-solo-copy">
+          <h3>${escapeHtml(proj.title)}</h3>
+          ${(proj.platforms || []).length ? `<p class="detail-meta"><span>Platform</span> ${escapeHtml((proj.platforms || []).map((plat) => plat.name).filter(Boolean).join(", "))}</p>` : ""}
+          ${proj.engine ? `<p class="detail-meta"><span>Technology</span> ${escapeHtml(proj.engine)}</p>` : ""}
+          ${proj.desc ? `<p class="project-description">${escapeHtml(proj.desc)}</p>` : ""}
+          ${showRole && role ? `<p class="detail-meta"><span>Role</span> ${escapeHtml(role)}</p>` : ""}
+          ${team}
+          ${showTasks && tasks ? `<div class="contribution-section"><p class="detail-label">Key contributions</p><ul class="glowing-tasks-list">${tasks}</ul></div>` : ""}
+          ${outboundLink(proj) ? `<div class="project-solo-links">${outboundLink(proj)}</div>` : ""}
         </div>
       </article>`;
+  }
+
+  function renderCompany(job, index) {
+    const open = index === 0;
+    const slug = projectSlug(job.company);
+    const responsibilities = (job.responsibilities || []).map(renderResponsibility).join("");
+    const responsibilityBlock =
+      job.overview || responsibilities
+        ? `<div class="company-responsibilities">
+            <h3>Overall responsibilities</h3>
+            ${job.overview ? `<p>${escapeHtml(job.overview)}</p>` : ""}
+            ${responsibilities ? `<ul class="responsibility-list">${responsibilities}</ul>` : ""}
+          </div>`
+        : "";
+    const logo = job.logo
+      ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" width="96" height="40" decoding="async">`
+      : "";
+    const projects = job.projects || [];
+    const solo = projects.length === 1;
+    const projectBlock = solo
+      ? renderSoloProject(projects[0], job.role || "", job.show_tasks !== false, job.show_role !== false)
+      : `<h3 class="project-row-label">Projects</h3>
+            <div class="project-row">${projects.map(renderProjectChip).join("")}</div>
+            <div class="project-detail-wrap">
+              <div class="project-detail-inner"></div>
+            </div>`;
+
+    return `
+      <section class="company-panel${open ? " is-open" : ""}" id="company-${slug}" data-active="">
+        <h2>
+        <button type="button" class="company-toggle" aria-expanded="${open ? "true" : "false"}" aria-controls="company-body-${slug}">
+          <span class="company-toggle-copy">
+            ${logo}
+            <span class="company-copy">
+              <span class="company-name">${escapeHtml(job.company)}</span>
+              <span class="company-meta">${escapeHtml(job.role)} | ${escapeHtml(splitDuration(job.duration).range)}</span>
+              <span class="company-release">${escapeHtml(splitDuration(job.duration).tenure)} | ${escapeHtml(releasedLine(projects))}</span>
+              ${job.slice_label ? `<span class="company-kiosk">${escapeHtml(job.slice_label)}</span>` : ""}
+              ${job.kiosk_label ? `<span class="company-kiosk">${escapeHtml(job.kiosk_label)}</span>` : ""}
+              ${job.kiosk_note ? `<span class="company-kiosk-note">${escapeHtml(job.kiosk_note)}</span>` : ""}
+            </span>
+          </span>
+          <span class="company-chevron" aria-hidden="true"></span>
+        </button>
+        </h2>
+        <div class="company-body" id="company-body-${slug}"${open ? "" : " inert"}>
+          <div class="company-body-inner">
+            ${responsibilityBlock}
+            ${projectBlock}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function bindCompany(panel, job) {
+    const projects = new Map();
+    (job.projects || []).forEach((proj) => {
+      projects.set(projectSlug(proj.title), { project: proj, role: job.role || "" });
+    });
+    panel._projects = projects;
+    panel.dataset.showTasks = job.show_tasks === false ? "false" : "true";
+    panel.dataset.showRole = job.show_role === false ? "false" : "true";
+  }
+
+  function bindTrailers(root) {
+    root.querySelectorAll(".trailer-launch").forEach((button) => {
+      button.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        const embed = button.dataset.embed || "";
+        const join = embed.includes("?") ? "&" : "?";
+        iframe.src = embed ? `${embed}${join}autoplay=1&rel=0` : "";
+        iframe.title = button.dataset.title || "Gameplay video";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        iframe.setAttribute("allowfullscreen", "");
+        button.replaceWith(iframe);
+      });
+    });
   }
 
   async function loadProjectsData() {
@@ -425,21 +719,26 @@
       const timelineContainer = document.getElementById("timeline-container");
       if (!timelineContainer) return;
 
-      const html = (data.work_experience || [])
-        .map((job) => {
-          const projectsHtml = (job.projects || []).map(renderProjectCard).join("");
-          return `
-            <section class="company-block">
-              <h2>${escapeHtml(job.company)}</h2>
-              <div class="project-role-text">${escapeHtml(job.role)} | ${escapeHtml(job.duration)}</div>
-              <div class="company-project-grid">
-                ${projectsHtml}
-              </div>
-            </section>`;
-        })
-        .join("");
-
-      timelineContainer.innerHTML = html;
+      const jobs = data.work_experience || [];
+      timelineContainer.innerHTML = jobs.map((job, index) => renderCompany(job, index)).join("");
+      timelineContainer.querySelectorAll(".company-panel").forEach((panel, index) => {
+        bindCompany(panel, jobs[index]);
+      });
+      bindTrailers(timelineContainer);
+      if (!timelineContainer.dataset.bound) {
+        timelineContainer.dataset.bound = "true";
+        timelineContainer.addEventListener("click", (event) => {
+          const toggle = event.target.closest(".company-toggle");
+          if (toggle) {
+            const panel = toggle.closest(".company-panel");
+            openCompany(panel, !panel.classList.contains("is-open"));
+            return;
+          }
+          const chip = event.target.closest(".project-chip");
+          if (!chip) return;
+          selectProject(chip.closest(".company-panel"), chip.dataset.slug);
+        });
+      }
       isProjectsLoaded = true;
     } catch (err) {
       console.error("Error loading projects:", err);
@@ -453,22 +752,19 @@
      Boot
      ------------------------------------------------------------------------- */
 
-  document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("btn-home")?.addEventListener("click", () => showPage("home"));
-    document.getElementById("btn-projects")?.addEventListener("click", () => showPage("projects"));
-    document.getElementById("btn-contact")?.addEventListener("click", () => goToContact());
+  function syncFromHash(options = {}) {
+    const hash = location.hash.substring(1);
+    const page = VALID_PAGES.has(hash) ? hash : "home";
+    if (hash && !VALID_PAGES.has(hash)) history.replaceState(null, "", "#home");
+    showPage(page, { fromHash: true, ...options });
+  }
 
-    const hash = window.location.hash.substring(1);
-    if (VALID_PAGES.has(hash)) {
-      if (hash === "contact") goToContact();
-      else showPage(hash);
-    } else {
-      showPage("home");
-    }
+  document.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("hashchange", () => syncFromHash());
+    if (!location.hash) history.replaceState(null, "", "#home");
+    syncFromHash({ skipFocus: true });
   });
 
-  // Expose for any remaining inline callers / debugging
   window.showPage = showPage;
-  window.goToContact = goToContact;
   window.navigateToProject = navigateToProject;
 })();

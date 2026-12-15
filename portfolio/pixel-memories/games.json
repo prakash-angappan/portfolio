@@ -1,0 +1,128 @@
+{
+  "currently_playing_id": "dota-2",
+  "currently_playing_note": "Recently got back into Dota and started playing again. Currently playing!",
+  "categories": [
+    {
+      "id": "pc",
+      "title": "PC Games",
+      "groups": [
+        { "id": "classics", "title": "Early games and classics" },
+        { "id": "library", "title": "PC games and multiplayer" }
+      ]
+    },
+    { "id": "console", "title": "Console Games" },
+    { "id": "handheld", "title": "Handheld Games" }
+  ],
+  "play_together": {
+    "title": "Let's Play Together!",
+    "intro": "Enjoy multiplayer games? Feel free to connect with me on Steam, Discord or Epic Games. Always happy to meet fellow gamers and team up for a few matches.",
+    "accounts": [
+      {
+        "id": "steam",
+        "name": "Steam",
+        "display": "achillesdotexe",
+        "href": "https://steamcommunity.com/id/achillesdotexe/"
+      },
+      {
+        "id": "discord",
+        "name": "Discord",
+        "label": "Discord User ID",
+        "copy": "307203194688372736"
+      },
+      {
+        "id": "epic",
+        "name": "Epic Games",
+        "label": "Epic Games Account ID",
+        "copy": "93cca156d22944ac92953e76642c2c64"
+      }
+    ]
+  },
+  "games": [
+    { "id": "mario", "title": "Mario", "category": "pc", "group": "classics", "franchise": "Mario" },
+    { "id": "dangerous-dave", "title": "Dangerous Dave", "category": "pc", "group": "classics", "franchise": "Dangerous Dave" },
+    { "id": "tank", "title": "Tank", "category": "pc", "group": "classics" },
+    { "id": "duck-shooting", "title": "Duck Shooting", "category": "pc", "group": "classics" },
+    { "id": "pingpong", "title": "Pingpong", "category": "pc", "group": "classics" },
+    { "id": "road-rash", "title": "Road Rash", "category": "pc", "group": "classics", "franchise": "Road Rash" },
+    { "id": "need-for-speed-ii", "title": "Need for Speed II", "category": "pc", "group": "classics", "franchise": "Need for Speed" },
+    { "id": "prince-of-persia", "title": "Prince of Persia", "category": "pc", "group": "classics", "franchise": "Prince of Persia" },
+    { "id": "zuma", "title": "Zuma", "category": "pc", "group": "classics", "franchise": "Zuma" },
+    { "id": "tumblebugs", "title": "Tumblebugs", "category": "pc", "group": "classics", "franchise": "Tumblebugs" },
+    { "id": "bejeweled", "title": "Bejeweled", "category": "pc", "group": "classics", "franchise": "Bejeweled" },
+    { "id": "commando", "title": "Commando", "category": "pc", "group": "classics" },
+
+    { "id": "counter-strike-15", "title": "Counter-Strike 1.5", "category": "pc", "group": "library", "franchise": "Counter-Strike" },
+    { "id": "counter-strike-source", "title": "Counter-Strike: Source", "category": "pc", "group": "library", "franchise": "Counter-Strike" },
+    { "id": "counter-strike-go", "title": "Counter-Strike: GO", "category": "pc", "group": "library", "franchise": "Counter-Strike" },
+    { "id": "dota-2", "title": "Dota 2", "category": "pc", "group": "library", "franchise": "Dota" },
+    { "id": "far-cry-1", "title": "Far Cry 1", "category": "pc", "group": "library", "franchise": "Far Cry" },
+    { "id": "far-cry-2", "title": "Far Cry 2", "category": "pc", "group": "library", "franchise": "Far Cry" },
+    { "id": "far-cry-3", "title": "Far Cry 3", "category": "pc", "group": "library", "franchise": "Far Cry" },
+    { "id": "crysis-1", "title": "Crysis 1", "category": "pc", "group": "library", "franchise": "Crysis" },
+    { "id": "crysis-2", "title": "Crysis 2", "category": "pc", "group": "library", "franchise": "Crysis" },
+    { "id": "fear-1", "title": "F.E.A.R. 1", "category": "pc", "group": "library", "franchise": "F.E.A.R." },
+    { "id": "fear-2", "title": "F.E.A.R. 2", "category": "pc", "group": "library", "franchise": "F.E.A.R." },
+    { "id": "fear-3", "title": "F.E.A.R. 3", "category": "pc", "group": "library", "franchise": "F.E.A.R." },
+    { "id": "half-life", "title": "Half-Life", "category": "pc", "group": "library", "franchise": "Half-Life" },
+    { "id": "team-fortress-2", "title": "Team Fortress 2", "category": "pc", "group": "library", "franchise": "Team Fortress" },
+    { "id": "portal-1", "title": "Portal 1", "category": "pc", "group": "library", "franchise": "Portal" },
+    { "id": "amnesia", "title": "Amnesia", "category": "pc", "group": "library", "franchise": "Amnesia" },
+    { "id": "assassins-creed", "title": "Assassin's Creed", "category": "pc", "group": "library", "franchise": "Assassin's Creed" },
+    { "id": "arkham-asylum", "title": "Batman: Arkham Asylum GOTY Edition", "category": "pc", "group": "library", "franchise": "Batman: Arkham" },
+    { "id": "arkham-city", "title": "Batman: Arkham City", "category": "pc", "group": "library", "franchise": "Batman: Arkham" },
+    { "id": "arkham-origins", "title": "Batman: Arkham Origins", "category": "pc", "group": "library", "franchise": "Batman: Arkham" },
+    { "id": "bioshock-1", "title": "BioShock 1", "category": "pc", "group": "library", "franchise": "BioShock" },
+    { "id": "bioshock-2", "title": "BioShock 2", "category": "pc", "group": "library", "franchise": "BioShock" },
+    { "id": "banished", "title": "Banished", "category": "pc", "group": "library" },
+    { "id": "battlefield-1", "title": "Battlefield 1", "category": "pc", "group": "library", "franchise": "Battlefield" },
+    { "id": "battlefield-2", "title": "Battlefield 2", "category": "pc", "group": "library", "franchise": "Battlefield" },
+    { "id": "call-of-duty-1", "title": "Call of Duty 1", "category": "pc", "group": "library", "franchise": "Call of Duty" },
+    { "id": "call-of-duty-2", "title": "Call of Duty 2", "category": "pc", "group": "library", "franchise": "Call of Duty" },
+    { "id": "call-of-duty-3", "title": "Call of Duty 3", "category": "pc", "group": "library", "franchise": "Call of Duty" },
+    { "id": "call-of-duty-4", "title": "Call of Duty 4", "category": "pc", "group": "library", "franchise": "Call of Duty" },
+    { "id": "braid", "title": "Braid", "category": "pc", "group": "library" },
+    { "id": "bulletstorm", "title": "Bulletstorm", "category": "pc", "group": "library" },
+    { "id": "darksiders-1", "title": "Darksiders 1", "category": "pc", "group": "library", "franchise": "Darksiders" },
+    { "id": "darksiders-2", "title": "Darksiders 2", "category": "pc", "group": "library", "franchise": "Darksiders" },
+    { "id": "dead-space", "title": "Dead Space", "category": "pc", "group": "library", "franchise": "Dead Space" },
+    { "id": "devil-may-cry", "title": "Devil May Cry", "category": "pc", "group": "library", "franchise": "Devil May Cry" },
+    { "id": "gta-1", "title": "GTA 1", "category": "pc", "group": "library", "franchise": "Grand Theft Auto" },
+    { "id": "gta-2", "title": "GTA 2", "category": "pc", "group": "library", "franchise": "Grand Theft Auto" },
+    { "id": "gta-3", "title": "GTA 3", "category": "pc", "group": "library", "franchise": "Grand Theft Auto" },
+    { "id": "gta-4", "title": "GTA 4", "category": "pc", "group": "library", "franchise": "Grand Theft Auto" },
+    { "id": "grid", "title": "GRID", "category": "pc", "group": "library", "franchise": "GRID" },
+    { "id": "kingdom-classic", "title": "Kingdom: Classic", "category": "pc", "group": "library", "franchise": "Kingdom" },
+    { "id": "vampire-survivors", "title": "Vampire Survivors", "category": "pc", "group": "library" },
+    { "id": "left-4-dead-2", "title": "Left 4 Dead 2", "category": "pc", "group": "library", "franchise": "Left 4 Dead" },
+    { "id": "life-is-strange-1", "title": "Life is Strange 1", "category": "pc", "group": "library", "franchise": "Life is Strange" },
+    { "id": "limbo", "title": "Limbo", "category": "pc", "group": "library" },
+    { "id": "medal-of-honor-1", "title": "Medal of Honor 1", "category": "pc", "group": "library", "franchise": "Medal of Honor" },
+    { "id": "metro-1", "title": "Metro 1", "category": "pc", "group": "library", "franchise": "Metro" },
+    { "id": "shadow-of-mordor", "title": "Middle-earth: Shadow of Mordor", "category": "pc", "group": "library", "franchise": "Middle-earth" },
+    { "id": "payday", "title": "Payday", "category": "pc", "group": "library", "franchise": "Payday" },
+    { "id": "plants-vs-zombies-1", "title": "Plants vs. Zombies 1", "category": "pc", "group": "library", "franchise": "Plants vs. Zombies" },
+    { "id": "world-of-goo", "title": "World of Goo", "category": "pc", "group": "library" },
+    { "id": "sniper-elite-v2", "title": "Sniper Elite V2", "category": "pc", "group": "library", "franchise": "Sniper Elite" },
+    { "id": "street-fighter-1", "title": "Street Fighter 1", "category": "pc", "group": "library", "franchise": "Street Fighter" },
+    { "id": "trine-1", "title": "Trine 1", "category": "pc", "group": "library", "franchise": "Trine" },
+    { "id": "trine-2", "title": "Trine 2", "category": "pc", "group": "library", "franchise": "Trine" },
+    { "id": "two-point-hospital", "title": "Two Point Hospital", "category": "pc", "group": "library", "franchise": "Two Point" },
+    { "id": "frostpunk-1", "title": "Frostpunk 1", "category": "pc", "group": "library", "franchise": "Frostpunk" },
+    { "id": "borderlands", "title": "Borderlands", "category": "pc", "group": "library", "franchise": "Borderlands" },
+    { "id": "space-marine", "title": "Warhammer 40,000: Space Marine – Anniversary Edition", "category": "pc", "group": "library", "franchise": "Warhammer 40,000" },
+    { "id": "hades", "title": "Hades", "category": "pc", "group": "library", "franchise": "Hades" },
+    { "id": "quake", "title": "Quake", "category": "pc", "group": "library", "franchise": "Quake" },
+    { "id": "unreal-tournament", "title": "Unreal Tournament", "category": "pc", "group": "library", "franchise": "Unreal Tournament" },
+
+    { "id": "god-of-war-1", "title": "God of War 1", "category": "console", "franchise": "God of War" },
+    { "id": "god-of-war-2", "title": "God of War 2", "category": "console", "franchise": "God of War" },
+    { "id": "god-of-war-3", "title": "God of War 3", "category": "console", "franchise": "God of War" },
+    { "id": "god-of-war-2018", "title": "God of War (2018)", "category": "console", "franchise": "God of War" },
+    { "id": "gran-turismo-2", "title": "Gran Turismo 2", "category": "console", "franchise": "Gran Turismo" },
+    { "id": "uncharted-1", "title": "Uncharted 1", "category": "console", "franchise": "Uncharted" },
+    { "id": "resident-evil", "title": "Resident Evil", "category": "console", "franchise": "Resident Evil" },
+    { "id": "wii-tennis", "title": "Nintendo Wii Tennis", "category": "console" },
+
+    { "id": "god-of-war-chains", "title": "God of War: Chains of Olympus", "category": "handheld", "franchise": "God of War" }
+  ]
+}

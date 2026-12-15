@@ -57,6 +57,11 @@ WATCH_EXTENSIONS = {
 IGNORE_DIR_NAMES = {".git", "__pycache__", ".venv", "venv", "node_modules", ".cursor"}
 
 LIVERELOAD_PATH = "/__livereload"
+REDIRECTS = {
+    "/games-ive-played": "/pixel-memories/",
+    "/games-ive-played/": "/pixel-memories/",
+    "/games-ive-played/index.html": "/pixel-memories/",
+}
 LIVERELOAD_SCRIPT = f"""
 <script>
 (function () {{
@@ -180,8 +185,23 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
             return
         sys.stderr.write("[%s] %s\n" % (self.log_date_time_string(), format % args))
 
+    def _redirect_if_needed(self, parsed) -> bool:
+        target = REDIRECTS.get(parsed.path)
+        if not target:
+            return False
+        if parsed.query:
+            target = f"{target}?{parsed.query}"
+        self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+        self.send_header("Location", target)
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return True
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
+        if self._redirect_if_needed(parsed):
+            return
         if parsed.path == LIVERELOAD_PATH:
             self._handle_livereload(parsed)
             return
@@ -189,6 +209,8 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
 
     def do_HEAD(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
+        if self._redirect_if_needed(parsed):
+            return
         if parsed.path == LIVERELOAD_PATH:
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/event-stream")

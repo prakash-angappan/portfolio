@@ -1,40 +1,35 @@
 {
   "hero": {
     "name": "Prakash Angappan",
-    "title": "Head of Engineering | Game Development",
-    "summary": "Engineering leader with 17+ years shipping 15+ games across console, PC, and mobile. Driving technical strategy, LiveOps-ready architecture, and predictable delivery across Engineering, Design, and Art, while owning budgeting, resource planning, and production stability. Recent wins include AI-accelerated pipelines, contract expansions, and on-time Steam releases.",
+    "title": "Head of Engineering, Game Development",
+    "summary": "Engineering leader with 17+ years shipping 16+ titles across console, PC, and mobile. I drive technical strategy, LiveOps ready architecture, and predictable delivery across Engineering, Design, and Art, including budgeting, resource planning, and production stability. Recent wins include AI accelerated pipelines, contract expansions, and on time Steam releases.",
     "profile_img": "images/profile.webp",
     "stats": [
       { "label": "Years Experience", "value": "17+" },
-      { "label": "Shipped Titles", "value": "15+" },
+      { "label": "Shipped Titles", "value": "17+" },
       { "label": "Engineers Led", "value": "10+" }
     ]
   },
   "key_achievements": [
     {
-      "title": "100-Title Contract Expansion",
+      "title": "100 Title Contract Expansion",
       "badge": "Kiosk / Casino Mini Games",
-      "desc": "Chose Godot over commercial engines to cut licensing cost on a 2-games/week live catalog; led a 10-game proof phase that unlocked a 100-title contract expansion."
+      "desc": "Chose Godot over commercial engines to cut licensing cost on a 2 games a week live catalog; led a 10 game proof phase that unlocked a 100 title contract expansion."
     },
     {
-      "title": "On-Time Steam Demo Delivery",
+      "title": "On Time Steam Demo Delivery",
       "badge": "Hands of Victory",
-      "desc": "Owned release and production for the PC Steam demo with zero failed deliveries; hit every milestone and secured a 3-month contract extension plus additional studio billing."
+      "desc": "Owned release and production for the PC Steam demo with zero failed deliveries; hit every milestone and secured a 3 month contract extension plus additional studio billing."
     },
     {
       "title": "AI Pipeline Ahead of Schedule",
       "badge": "BharatRun",
-      "desc": "Stood up AI-assisted engineering workflows that shipped the MVP early and converted the demo into a full commercial game development contract."
+      "desc": "Stood up AI assisted engineering workflows that shipped the MVP early and converted the demo into a full commercial game development contract."
     },
     {
-      "title": "Engineering Talent Pipeline",
-      "badge": "Studio Growth",
-      "desc": "Built career progression paths and ran performance evaluations for graduate engineers, creating a sustainable pipeline into core production roles."
-    },
-    {
-      "title": "Award-Winning Technical Delivery",
+      "title": "Award Winning Technical Delivery",
       "badge": "The Last Bastion",
-      "desc": "Directed technical delivery for an award-winning Unity title: Best Hardcore Game (AnimXpress 2022) and Indie Game of the Year nominee (IGDC 2022)."
+      "desc": "Directed technical delivery for an award winning Unity title: Best Hardcore Game (AnimXpress 2022) and Indie Game of the Year nominee (IGDC 2022)."
     },
     {
       "title": "Best Performer Recognition",
@@ -46,7 +41,7 @@
     { "name": "Team Building & Mentorship", "icon": "images/icons/leadership&production/teamleadership-hiring.png" },
     { "name": "LiveOps & Release Mgmt", "icon": "images/icons/leadership&production/project-lifecycle-management.png" },
     { "name": "Budgeting & Resources", "icon": "images/icons/leadership&production/budgetting.png" },
-    { "name": "Cross-Functional Leadership", "icon": "images/icons/leadership&production/stakeholder-management.png" },
+    { "name": "Cross Functional Leadership", "icon": "images/icons/leadership&production/stakeholder-management.png" },
     { "name": "Career Progression & OKRs", "icon": "images/icons/leadership&production/strategic-planning-roadmapping.png" },
     { "name": "Scope & Priority Planning", "icon": "images/icons/leadership&production/outsourcing.png" },
     { "name": "Agile / Scrum", "icon": "images/icons/leadership&production/agile-scrum.png" },
@@ -68,11 +63,11 @@
         { "name": "Torque", "icon": "images/icons/gameengines/torque.png" },
         { "name": "Playmaker", "icon": "images/icons/frameworks/playmaker.png" },
         { "name": "Behavior Trees", "icon": "images/icons/frameworks/behavior-trees.png" },
-        { "name": "Unreal GAS", "icon": "images/icons/gameengines/unreal.png" }
+        { "name": "Unreal GAS", "icon": "images/icons/frameworks/gas.png" }
       ]
     },
     "ai_workflows": {
-      "title": "AI-Assisted Workflows",
+      "title": "AI Assisted Workflows",
       "items": [
         { "name": "GitHub Copilot", "icon": "images/icons/ai/github-copilot.png" },
         { "name": "Claude", "icon": "images/icons/ai/claude.png" },
@@ -84,7 +79,7 @@
       ]
     },
     "platforms": {
-      "title": "Target Platforms",
+      "title": "Platforms",
       "items": [
         { "name": "PS2", "icon": "images/icons/platforms/ps2.png" },
         { "name": "PS3 Move", "icon": "images/icons/platforms/ps3move.png" },
@@ -101,7 +96,7 @@
         { "name": "Visual Studio", "icon": "images/icons/tools/visualstudio.png" },
         { "name": "Rider", "icon": "images/icons/tools/rider.png" },
         { "name": "Xcode", "icon": "images/icons/tools/xcode.png" },
-        { "name": "ProDG", "icon": "images/icons/gameengines/phyre.png" },
+        { "name": "ProDG", "icon": "images/icons/tools/prodg.png" },
         { "name": "Git", "icon": "images/icons/tools/git.png" },
         { "name": "Perforce", "icon": "images/icons/tools/perforce.png" },
         { "name": "Sourcetree", "icon": "images/icons/tools/sourcetree.png" },

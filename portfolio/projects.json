@@ -2,315 +2,533 @@
   "work_experience": [
     {
       "company": "iXie Gaming by Indium",
-      "role": "Head of Engineering - Gaming",
-      "duration": "Jan 2025 - Present (1 Year 6 months)",
+      "role": "Head of Engineering, Game Development",
+      "duration": "January 2025 to Present · 2 Years",
       "projects": [
         {
-          "title": "BharatRun",
-          "engine": "Unity 6",
+          "title": "Hero Archer",
+          "engine": "Unity",
           "platforms": [
-            { "name": "Android", "icon": "images/icons/platforms/android.png" },
-            { "name": "iOS", "icon": "images/icons/platforms/ios.png" }
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            },
+            {
+              "name": "iOS",
+              "icon": "images/icons/platforms/ios.png"
+            }
           ],
-          "team_size": "Led Team of 3",
           "icon": "images/icons/gameengines/unity.png",
-          "image": "images/games/bharatrun-banner.webp",
-          "desc": "Unity 6 mobile endless-runner vertical slice, optimized for performance and future LiveOps content.",
-          "tasks": [
-            "Owned core technical architecture for a scalable vertical slice ready for content expansion.",
-            "Led a team of 3 to ship a production-ready demo ahead of schedule using AI-assisted workflows.",
-            "Built a culture of technical ownership and rapid prototyping for new gameplay systems."
-          ]
+          "image": "images/games/heroarcher-gameicon.png",
+          "desc": "A fantasy adventure game from Hero Cycles where your real bike rides keep the game going! Play with the energy you have, and when it runs out, hop on your cycle. Every kilometre you ride turns into energy for your next adventure.",
+          "released": true,
+          "link": {
+            "label": "PlayStore",
+            "url": "https://play.google.com/store/apps/details?id=com.hero.archer"
+          }
+        },
+        {
+          "title": "BharatRun (MVP)",
+          "engine": "Unity",
+          "platforms": [
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            }
+          ],
+          "icon": "images/icons/gameengines/unity.png",
+          "image": "images/games/bharatrun-gameicon.png",
+          "desc": "Bharat Run is an exciting endless runner that takes you on a journey across the diverse states of India. Run through unique environments, dodge obstacles, and explore the rich history, culture, and heritage of each state as you progress.",
+          "link": {
+            "label": "PlayStore",
+            "url": "https://play.google.com/store/apps/details?id=com.letsgamenow.bharatrun&hl=en_IN"
+          }
         },
         {
           "title": "Hands of Victory",
           "engine": "Unity",
-          "platforms": [{ "name": "PC", "icon": "images/icons/platforms/windows.png" }],
+          "platforms": [
+            {
+              "name": "Steam",
+              "icon": "images/icons/platforms/steam.png"
+            }
+          ],
           "team_size": "Led Team of 5",
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/hands-of-victory-banner.webp",
           "desc": "Online multiplayer card game migrated from Web to PC and released as a Steam demo.",
           "tasks": [
-            "Owned Web-to-PC migration architecture and Steam integration for a live multiplayer title.",
+            "Owned the Web to PC migration architecture and Steam integration for a live multiplayer title.",
             "Led a team of 5 through release with zero failed deliveries, securing a contract extension and added billing."
           ],
-          "link": { "label": "Steam", "url": "https://store.steampowered.com/app/2265080/Hands_of_Victory/", "icon": "🎮" }
+          "link": {
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2265080/Hands_of_Victory/",
+            "icon": "🎮"
+          }
         },
         {
           "title": "Railflow",
           "engine": "Unity",
           "platforms": [
-            { "name": "Android", "icon": "images/icons/platforms/android.png" },
-            { "name": "iOS", "icon": "images/icons/platforms/ios.png" }
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            },
+            {
+              "name": "iOS",
+              "icon": "images/icons/platforms/ios.png"
+            }
           ],
           "team_size": "Led Team of 2",
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/railflow-banner.webp",
+          "released": true,
           "desc": "A mobile management game where you fully control a train to load and unload cargo, remove obstacles, and deliver goods before time runs out.",
           "tasks": [
             "Directed mobile engineering to meet performance and stability standards for store release.",
-            "Mentored engineers on scalable C# systems and production-ready mobile architecture."
+            "Mentored engineers on scalable C# systems and production ready mobile architecture."
           ],
-          "link": { "label": "PlayStore", "url": "https://play.google.com/store/apps/details?id=com.railflow.cargotransport", "icon": "📱" }
+          "link": {
+            "label": "PlayStore",
+            "url": "https://play.google.com/store/apps/details?id=com.railflow.cargotransport",
+            "icon": "📱"
+          }
         },
         {
           "title": "Math Match",
           "engine": "Unity",
-          "platforms": [{ "name": "HTML5", "icon": "images/icons/platforms/web.png" }],
+          "platforms": [
+            {
+              "name": "HTML5",
+              "icon": "images/icons/platforms/web.png"
+            }
+          ],
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/math-match-banner.webp",
-          "desc": "A browser-based mathematical puzzle game.",
+          "desc": "A browser based mathematical puzzle game.",
+          "released": true,
           "tasks": [
             "Mentored a junior programmer, focusing on puzzle logic architecture and clean UI implementation."
           ],
-          "link": { "label": "iXieSite", "url": "https://play.ixiegaming.com/mathmatch/", "icon": "🌐" }
+          "link": {
+            "label": "iXieSite",
+            "url": "https://play.ixiegaming.com/mathmatch/",
+            "icon": "🌐"
+          }
         },
         {
           "title": "Pumpkin Head's Quest",
           "engine": "Godot",
-          "platforms": [{ "name": "HTML5", "icon": "images/icons/platforms/web.png" }],
+          "platforms": [
+            {
+              "name": "HTML5",
+              "icon": "images/icons/platforms/web.png"
+            }
+          ],
           "icon": "images/icons/gameengines/godot.png",
           "image": "images/games/halloween-banner.webp",
+          "released": true,
           "desc": "A classic 2D puzzle experience built for casual play where you navigate intricate levels, avoid deadly foes, and collect keys to progress.",
           "tasks": [
             "Mentored a junior developer through level and systems delivery to a polished HTML5 release.",
             "Owned quality bar for gameplay feel, stability, and ship readiness."
           ],
-          "link": { "label": "iXieSite", "url": "https://play.ixiegaming.com/halloween/", "icon": "🌐" }
+          "link": {
+            "label": "iXieSite",
+            "url": "https://play.ixiegaming.com/halloween/",
+            "icon": "🌐"
+          }
         }
-      ]
+      ],
+      "overview": "Leading the engineering function across multiple game projects, with responsibility for building teams, establishing technical direction, and ensuring successful delivery.",
+      "responsibilities": [
+        "Engineering Leadership & Team Building – Leading engineering teams, hiring developers, onboarding resources, mentoring programmers and training interns and fresh graduates.",
+        "Technical Architecture & Planning – Defining technical architecture, evaluating technologies, guiding engineering decisions, code reviews and maintaining development standards.",
+        "Project Planning & Resource Management – Estimation, sprint planning, milestone tracking, resource allocation and ensuring projects have the right people and technical capabilities.",
+        "Production & Process Improvement – Establishing development pipelines, introducing automation and AI assisted workflows, and coordinating with Art, Design, QA and Production teams."
+      ],
+      "show_tasks": false,
+      "show_role": false,
+      "logo": "images/companies/ixie.webp",
+      "kiosk_label": "25+ Kiosk Mini-Games",
+      "kiosk_note": "25+ mini-games developed as part of an ongoing kiosk gaming commitment."
     },
     {
       "company": "VoidPeak Games",
       "role": "Lead Programmer",
-      "duration": "Dec 2020 - Dec 2024 ( 4 Years )",
+      "duration": "Dec 2020 to Dec 2024 · 4 Years",
       "projects": [
         {
           "title": "Radiant Dark",
           "engine": "Unreal 5.3",
-          "platforms": [{ "name": "PC", "icon": "images/icons/platforms/steam.png" }],
+          "platforms": [
+            {
+              "name": "PC-Steam",
+              "icon": "images/icons/platforms/steam.png"
+            }
+          ],
           "team_size": "Led Team of 4",
           "icon": "images/icons/gameengines/unreal.png",
           "video": "https://www.youtube.com/embed/T7I799DRj2U",
-          "desc": "A combat-focused action RPG set in Indian mythology. Play as the last hero fighting to win back the world from Asuras, featuring high-end graphics and massive battles with 100+ enemies.",
+          "desc": "A combat focused action RPG set in Indian mythology. Play as the last hero fighting to win back the world from Asuras, featuring high end graphics and massive battles with 100+ enemies.",
           "tasks": [
             "Contributed to game and level design while owning combat systems architecture.",
-            "Architected the Unreal technical foundation for large-scale combat encounters.",
+            "Architected the Unreal technical foundation for large scale combat encounters.",
             "Led GAS + Lyra R&D that cut gameplay feature iteration time by ~40%."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=T7I799DRj2U",
+            "icon": "▶️"
+          },
+          "image": "images/games/radiant-dark-banner.webp"
         },
         {
           "title": "The Last Bastion",
           "engine": "Unity",
-          "platforms": [{ "name": "PC", "icon": "images/icons/platforms/steam.png" }],
+          "platforms": [
+            {
+              "name": "PC-Steam",
+              "icon": "images/icons/platforms/steam.png"
+            }
+          ],
           "team_size": "Led Team of 2",
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/last-bastion-banner.webp",
-          "desc": "An award-winning 2D turn-based roguelite where you fight unique enemies to reclaim a lost kingdom. Features deep strategy mechanics and a heavy, story-driven narrative.",
+          "released": true,
+          "desc": "An award winning 2D turn based roguelite where you fight unique enemies to reclaim a lost kingdom. Features deep strategy mechanics and a heavy, story driven narrative.",
           "tasks": [
-            "Took over a year-delayed project; led a team of 2 to ship on Steam with award-winning results.",
+            "Led a team of 2 to ship on Steam with award winning results.",
             "Built Enemy AI with Behavior Trees for dynamic tactical encounters under tight recovery timelines."
           ],
-          "link": { "label": "Steam", "url": "https://store.steampowered.com/app/1520880/The_Last_Bastion/", "icon": "🎮" }
+          "link": {
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1520880/The_Last_Bastion/",
+            "icon": "🎮"
+          }
         }
-      ]
+      ],
+      "logo": "images/companies/voidpeak.png",
+      "slice_label": "1 Vertical Slice RPG Demo Game (Unreal Engine)"
     },
     {
       "company": "Tentworks Interactive",
       "role": "Lead Game Developer",
-      "duration": "Jan 2019 - Nov 2020 ( 1 Year 11 months )",
+      "duration": "Jan 2019 to Nov 2020 · 1 Year 11 months",
       "projects": [
         {
           "title": "City Block Builder",
           "engine": "Unity",
-          "platforms": [{ "name": "PC", "icon": "images/icons/platforms/steam.png" }],
+          "platforms": [
+            {
+              "name": "PC-Steam",
+              "icon": "images/icons/platforms/steam.png"
+            }
+          ],
           "team_size": "Led Team of 4",
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/city-block-builder-banner.webp",
-          "desc": "A tycoon-style city builder where you manage businesses like cinemas, bars, and restaurants. Hire staff to run your shops and serve AI citizens with unique traits and interests.",
+          "released": true,
+          "desc": "A tycoon style city builder where you manage businesses like cinemas, bars, and restaurants. Hire staff to run your shops and serve AI citizens with unique traits and interests.",
           "tasks": [
             "Architected technical systems to manage massive crowd and worker simulations.",
             "Integrated Playmaker and Behavior Trees to drive realistic NPC behaviors.",
             "Defined the project's scalable technical architecture for future expansions."
           ],
-          "link": { "label": "Steam", "url": "https://store.steampowered.com/app/1191800/City_Block_Builder/", "icon": "🎮" }
+          "link": {
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1191800/City_Block_Builder/",
+            "icon": "🎮"
+          }
         }
-      ]
+      ],
+      "logo": "images/companies/tentworksinteractive.png"
     },
     {
       "company": "Learning Yogi",
+      "logo": "images/companies/learningyogi.png",
       "role": "Senior Game Developer",
-      "duration": "May 2018 - Oct 2018 ( 6 months )",
+      "duration": "May 2018 to Oct 2018 · 6 months",
       "projects": [
         {
           "title": "Atlas Mission",
           "engine": "Unity",
           "platforms": [
-            { "name": "Android", "icon": "images/icons/platforms/android.png" },
-            { "name": "iOS", "icon": "images/icons/platforms/ios.png" }
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            },
+            {
+              "name": "iOS",
+              "icon": "images/icons/platforms/ios.png"
+            }
           ],
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/atlas-mission-banner.webp",
-          "desc": "An education platform where kids learn math, science, and English through a growing collection of fun mini-games.",
+          "desc": "An education platform where kids learn math, science, and English through a growing collection of fun mini games.",
+          "released": true,
           "tasks": [
             "Improved the overall workflow of the application.",
-            "Developed two mini-games: 'Catch the Pet' and 'Pet Room'."
+            "Developed two mini games: 'Catch the Pet' and 'Pet Room'."
           ],
-          "link": { "label": "PlayStore", "url": "https://play.google.com/store/apps/details?id=com.LearningYogi.Atlasmission", "icon": "📱" }
+          "link": {
+            "label": "PlayStore",
+            "url": "https://play.google.com/store/apps/details?id=com.LearningYogi.Atlasmission",
+            "icon": "📱"
+          }
         }
       ]
     },
     {
       "company": "Aavega Interactive",
       "role": "Lead Game Developer",
-      "duration": "Oct 2014 - Jan 2018 ( 3 Years 4 months )",
+      "duration": "Oct 2014 to Jan 2018 · 3 Years 4 months",
       "projects": [
         {
           "title": "Jolly Rogers Pirates Rumble",
           "engine": "Unity",
-          "platforms": [{ "name": "PC", "icon": "images/icons/platforms/steam.png" }],
+          "platforms": [
+            {
+              "name": "PC-Steam",
+              "icon": "images/icons/platforms/steam.png"
+            }
+          ],
           "icon": "images/icons/gameengines/unity.png",
           "image": "images/games/jolly-rogers-pirates-rumble-banner.webp",
-          "desc": "A four-player couch co-op game with unique characters and skills. Play together on one system across different modes like Last Man Standing and Capture the Flag.",
+          "desc": "A four player couch co-op game with unique characters and skills. Play together on one system across different modes like Last Man Standing and Capture the Flag.",
+          "released": true,
           "tasks": [
             "Contributed to the game design and technical design.",
             "Developed competitive modes like Capture the Flag and Team Deathmatch.",
             "Implemented interactive map obstacles and collectible systems."
           ],
-          "link": { "label": "Steam", "url": "https://store.steampowered.com/app/876120/Jolly_Rogers_Pirates_Rumble/", "icon": "🎮" }
+          "link": {
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/876120/Jolly_Rogers_Pirates_Rumble/",
+            "icon": "🎮"
+          }
         },
         {
           "title": "Captain Kosmo",
           "engine": "Unity",
           "platforms": [
-            { "name": "Android", "icon": "images/icons/platforms/android.png" },
-            { "name": "iOS", "icon": "images/icons/platforms/ios.png" }
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            },
+            {
+              "name": "iOS",
+              "icon": "images/icons/platforms/ios.png"
+            }
           ],
           "icon": "images/icons/gameengines/unity.png",
           "video": "https://www.youtube.com/embed/X9LGO1iva4Q",
           "desc": "A fun and engaging endless runner featuring a unique gameplay angle. Choose your character, collect coins, and defeat challenging bosses to progress.",
+          "released": true,
           "tasks": [
             "Contributed to the game design and technical design.",
             "Developed the Boss AI and collectible systems.",
-            "Balanced mobile performance while maintaining high-quality visual effects."
+            "Balanced mobile performance while maintaining high quality visual effects."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=X9LGO1iva4Q",
+            "icon": "▶️"
+          },
+          "image": "images/games/captain-kosmo-banner.webp"
         },
         {
           "title": "Jallikattu Run 2",
           "engine": "Unity",
-          "platforms": [{ "name": "Android", "icon": "images/icons/platforms/android.png" }],
+          "platforms": [
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            }
+          ],
           "icon": "images/icons/gameengines/unity.png",
           "video": "https://www.youtube.com/embed/-TrewU1Ns6E",
           "desc": "A cultural endless runner based on the South Indian sport Jallikattu. Play as a bull and survive by dodging obstacles.",
+          "released": true,
           "tasks": [
             "Designed and implemented the in-game shop."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=-TrewU1Ns6E",
+            "icon": "▶️"
+          }
         },
         {
           "title": "Spell Easy",
           "engine": "Unity",
           "platforms": [
-            { "name": "Android", "icon": "images/icons/platforms/android.png" },
-            { "name": "iOS", "icon": "images/icons/platforms/ios.png" }
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            },
+            {
+              "name": "iOS",
+              "icon": "images/icons/platforms/ios.png"
+            }
           ],
           "icon": "images/icons/gameengines/unity.png",
           "video": "https://www.youtube.com/embed/-gS9FBzB1mE",
           "desc": "A 2D word puzzle game for kids with engaging visuals and mechanics designed to keep young learners motivated.",
+          "released": true,
           "tasks": [
             "Architected the UI system and integrated game audio.",
-            "Ensured smooth cross-platform deployment on both Android and iOS."
+            "Ensured smooth cross platform deployment on both Android and iOS."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=-gS9FBzB1mE",
+            "icon": "▶️"
+          }
         }
-      ]
+      ],
+      "logo": "images/companies/aavegainteractive.png"
     },
     {
       "company": "Dhruva Interactive",
+      "logo": "images/companies/dhruva.png",
       "role": "Game Programmer",
-      "duration": "Apr 2013 - Aug 2014 ( 1 Year 5 months )",
+      "duration": "Apr 2013 to Aug 2014 · 1 Year 5 months",
       "projects": [
         {
           "title": "Captain Sharky",
           "engine": "Unity",
           "platforms": [
-            { "name": "Android", "icon": "images/icons/platforms/android.png" },
-            { "name": "iOS", "icon": "images/icons/platforms/ios.png" }
+            {
+              "name": "Android",
+              "icon": "images/icons/platforms/android.png"
+            },
+            {
+              "name": "iOS",
+              "icon": "images/icons/platforms/ios.png"
+            }
           ],
           "icon": "images/icons/gameengines/unity.png",
           "video": "https://www.youtube.com/embed/lq0rvx0aEFE",
-          "desc": "A collection of mini-games featuring the well-known sailor Captain Sharky. Explore his world and complete different challenges.",
+          "desc": "A collection of mini games featuring the well known sailor Captain Sharky. Explore his world and complete different challenges.",
+          "released": true,
           "tasks": [
             "Architected a generic profile system shared across the entire application suite.",
-            "Developed platforming mechanics for a side-scrolling mini-game."
+            "Developed platforming mechanics for a side scrolling mini game."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=lq0rvx0aEFE",
+            "icon": "▶️"
+          }
         }
       ]
     },
     {
       "company": "Gameshastra Solutions",
       "role": "Group Lead",
-      "duration": "Apr 2007 - Sept 2012 ( 5 Years 6 months )",
+      "duration": "Apr 2007 to Sept 2012 · 5 Years 6 months",
       "projects": [
         {
           "title": "Kite Fight",
           "engine": "Phyre Engine",
-          "platforms": [{ "name": "PS3 Move", "icon": "images/icons/platforms/ps3move.png" }],
+          "platforms": [
+            {
+              "name": "PS3 Move",
+              "icon": "images/icons/platforms/ps3move.png"
+            }
+          ],
           "icon": "images/icons/gameengines/phyre.png",
           "video": "https://www.youtube.com/embed/KbZFrEOE95w",
-          "desc": "A realistic kite-fighting game featuring physics-based controls using PS3 Move.",
+          "desc": "A realistic kite fighting game featuring physics based controls using PS3 Move.",
+          "released": true,
           "tasks": [
             "Implemented an interactive UI.",
-            "Developed balloon-popping logic."
+            "Developed balloon popping logic."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=KbZFrEOE95w",
+            "icon": "▶️"
+          }
         },
         {
           "title": "Cart Kings",
           "engine": "Vicious Cycle Engine",
           "platforms": [
-            { "name": "PS2", "icon": "images/icons/platforms/ps2.png" },
-            { "name": "PSP", "icon": "images/icons/platforms/psp.png" }
+            {
+              "name": "PS2",
+              "icon": "images/icons/platforms/ps2.png"
+            },
+            {
+              "name": "PSP",
+              "icon": "images/icons/platforms/psp.png"
+            }
           ],
           "icon": "images/icons/gameengines/vicious.png",
           "video": "https://www.youtube.com/embed/T93d5E7Yhyo",
           "desc": "A unique bullock cart racing game featuring famous Indian cartoon characters like Suppandi.",
+          "released": true,
           "tasks": [
             "Contributed to the game design, level design, and technical design.",
-            "Implemented power-ups in the game."
+            "Implemented power ups in the game."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=T93d5E7Yhyo",
+            "icon": "▶️"
+          },
+          "image": "images/games/cart-kings-banner.webp"
         },
         {
           "title": "Desi Adda",
           "engine": "Vicious Cycle Engine",
-          "platforms": [{ "name": "PS2", "icon": "images/icons/platforms/ps2.png" }],
+          "platforms": [
+            {
+              "name": "PS2",
+              "icon": "images/icons/platforms/ps2.png"
+            }
+          ],
           "icon": "images/icons/gameengines/vicious.png",
           "video": "https://www.youtube.com/embed/UOg4AEiJsHs",
-          "desc": "A story-driven platform featuring traditional Indian games like Kabaddi and Dandiya.",
+          "desc": "A story driven platform featuring traditional Indian games like Kabaddi and Dandiya.",
+          "released": true,
           "tasks": [
-            "Developed the rhythm-based dance mini-game logic.",
-            "Integrated all mini-games into a single release package.",
+            "Developed the rhythm based dance mini game logic.",
+            "Integrated all mini games into a single release package.",
             "Received the 'Best Performer Award' for contributions."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=UOg4AEiJsHs",
+            "icon": "▶️"
+          }
         },
         {
           "title": "Etch A Sketch",
           "engine": "BlitzMax",
-          "platforms": [{ "name": "PC", "icon": "images/icons/platforms/windows.png" }],
+          "platforms": [
+            {
+              "name": "PC",
+              "icon": "images/icons/platforms/windows.png"
+            }
+          ],
           "icon": "images/icons/gameengines/blitzmax.png",
           "video": "https://www.youtube.com/embed/34qZm_12Bnc",
-          "desc": "A nostalgic puzzle-platformer based on Etch A Sketch mechanics.",
+          "desc": "A nostalgic puzzle platformer based on Etch A Sketch mechanics.",
+          "released": true,
           "tasks": [
             "Implemented collectible systems and contributed to the level design."
           ],
-          "link": { "label": "YouTube", "url": "#", "icon": "▶️" }
+          "link": {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=34qZm_12Bnc",
+            "icon": "▶️"
+          }
         }
-      ]
+      ],
+      "logo": "images/companies/gameshastra.png"
     }
   ]
 }

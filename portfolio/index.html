@@ -6,10 +6,10 @@
     <title>Prakash Angappan | Head of Engineering | Game Development</title>
     <meta
       name="description"
-      content="Prakash Angappan — Head of Engineering in Game Development. 17+ years leading teams and shipping 15+ commercial titles across PC, Console, Mobile, and Web."
+      content="Prakash Angappan, Head of Engineering in Game Development. 17+ years leading teams and shipping 17+ commercial titles across PC, Console, Mobile, and Web."
     />
     <meta name="author" content="Prakash Angappan" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="theme-color" content="#07111c" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://prakashangappan.com/" />
 
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:description"
-      content="17+ years leading engineering teams and shipping 15+ commercial titles across PC, Console, Mobile, and Web."
+      content="17+ years leading engineering teams and shipping 17+ commercial titles across PC, Console, Mobile, and Web."
     />
     <meta property="og:image" content="https://prakashangappan.com/images/profile.webp" />
     <meta property="og:url" content="https://prakashangappan.com/" />
@@ -32,11 +32,12 @@
     />
     <meta
       name="twitter:description"
-      content="17+ years leading engineering teams and shipping 15+ commercial titles across PC, Console, Mobile, and Web."
+      content="17+ years leading engineering teams and shipping 17+ commercial titles across PC, Console, Mobile, and Web."
     />
     <meta name="twitter:image" content="https://prakashangappan.com/images/profile.webp" />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="images/profile.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
 
@@ -45,7 +46,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Prakash Angappan",
-        "jobTitle": "Head of Engineering | Game Development",
+        "jobTitle": "Head of Engineering, Game Development",
         "description": "Head of Engineering in Game Development with 17+ years leading teams and shipping commercial titles across PC, Console, Mobile, and Web.",
         "url": "https://prakashangappan.com/",
         "image": "https://prakashangappan.com/images/profile.webp",
@@ -62,7 +63,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="view-home">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
@@ -72,15 +73,16 @@
 
     <div class="main-bg" aria-hidden="true"></div>
 
-    <nav class="top-nav" aria-label="Primary">
-      <div class="nav-links">
-        <button type="button" class="nav-btn active" id="btn-home" aria-current="page">
-          Home
-        </button>
-        <button type="button" class="nav-btn" id="btn-projects">Projects</button>
-        <button type="button" class="nav-btn" id="btn-contact">Contact</button>
-      </div>
-    </nav>
+    <header class="top-nav">
+      <a class="nav-brand" href="/">Prakash Angappan</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#home" data-page="home">Home</a>
+        <a class="nav-link" href="#projects" data-page="projects">Projects</a>
+        <a class="nav-link" href="/who-am-i/">The Journey</a>
+        <a class="nav-link" href="/pixel-memories/">Pixel Memories</a>
+        <a class="nav-link" href="#contact" data-page="contact">Contact</a>
+      </nav>
+    </header>
 
     <main class="container" id="main-content">
       <section id="home" class="page-section" aria-labelledby="hero-name">
@@ -104,20 +106,20 @@
         </div>
 
         <div class="section-block">
-          <div class="section-divider">
+          <div class="section-heading">
             <h2>Core Competencies</h2>
           </div>
           <div id="core-competencies-grid" class="skills-grid"></div>
         </div>
 
         <div class="section-block">
-          <div class="section-divider">
+          <div class="section-heading">
             <h2>Key Achievements</h2>
           </div>
           <div id="key-achievements-list" class="detail-card-list"></div>
         </div>
 
-        <div class="section-block">
+        <div class="section-block featured-unchanged">
           <div class="section-divider">
             <h2>Featured Projects</h2>
           </div>
@@ -125,14 +127,14 @@
         </div>
 
         <div class="section-block">
-          <div class="section-divider">
+          <div class="section-heading">
             <h2>Technical Skills</h2>
           </div>
           <div id="tech-grid" class="tech-grid"></div>
         </div>
 
         <section id="contact" aria-labelledby="contact-heading">
-          <div class="section-divider">
+          <div class="section-heading">
             <h2 id="contact-heading">Let's Connect</h2>
           </div>
           <div class="glass-card">
@@ -148,8 +150,8 @@
         style="display: none"
         aria-labelledby="projects-heading"
       >
-        <div class="section-divider">
-          <h2 id="projects-heading">Shipped Titles</h2>
+        <div class="page-intro">
+          <h1 id="projects-heading">Shipped Titles</h1>
         </div>
         <div id="timeline-container"></div>
       </section>

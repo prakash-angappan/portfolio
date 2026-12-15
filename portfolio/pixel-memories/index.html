@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Memories | Prakash Angappan</title>
+    <meta
+      name="description"
+      content="Some of the games Prakash Angappan has played and still remembers, from classic PC games to console adventures and multiplayer battles."
+    />
+    <meta name="author" content="Prakash Angappan" />
+    <meta name="theme-color" content="#07111c" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://prakashangappan.com/pixel-memories/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prakash Angappan" />
+    <meta property="og:title" content="Pixel Memories | Prakash Angappan" />
+    <meta
+      property="og:description"
+      content="A personal collection of games played over the years, plus a way to team up for multiplayer."
+    />
+    <meta property="og:url" content="https://prakashangappan.com/pixel-memories/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Pixel Memories | Prakash Angappan" />
+    <meta
+      name="twitter:description"
+      content="A personal collection of games played over the years, plus a way to team up for multiplayer."
+    />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Pixel Memories",
+        "url": "https://prakashangappan.com/pixel-memories/",
+        "description": "A personal collection of games played over the years.",
+        "about": {
+          "@type": "Person",
+          "name": "Prakash Angappan",
+          "url": "https://prakashangappan.com/"
+        }
+      }
+    </script>
+  </head>
+  <body class="view-memories">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="main-bg" aria-hidden="true"></div>
+
+    <header class="top-nav">
+      <a class="nav-brand" href="/">Prakash Angappan</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/#home">Home</a>
+        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link" href="/who-am-i/">The Journey</a>
+        <a class="nav-link active" href="/pixel-memories/" aria-current="page">Pixel Memories</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="container" id="main-content">
+      <header class="page-intro">
+        <h1>Pixel Memories</h1>
+        <p class="played-kicker"><strong>Some of the games I've played and still remember fondly over the years.</strong></p>
+        <p class="played-lede">From classic PC games to console adventures and multiplayer battles, these are some of the games that have been part of my gaming journey.</p>
+      </header>
+
+      <section class="now-playing" id="now-playing" aria-labelledby="now-playing-heading" hidden></section>
+      <div id="played-collection"></div>
+      <section class="play-together" id="play-together" aria-labelledby="play-together-heading" hidden></section>
+      <p class="played-status" id="played-status" role="status"></p>
+    </main>
+
+    <script src="games.js" defer></script>
+  </body>
+</html>

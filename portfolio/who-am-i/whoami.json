@@ -1,0 +1,259 @@
+{
+  "title": "The Journey",
+  "subtitle": "From a Small Town to Game Development",
+  "intro": [
+    "Every journey starts somewhere. Mine began in a small town, in a middle-class family, where responsibilities came early and nothing came easy. From working part-time during school days to supporting my family, overcoming educational challenges, and eventually discovering game development, every experience shaped the person I am today.",
+    "This is not just a story about building a career. It's about the choices, challenges, people, and experiences that made me who I am."
+  ],
+  "chapters": [
+    {
+      "id": "more-than-an-engineering-leader",
+      "image": "images/01-more-than-an-engineering-leader.png",
+      "title": "",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Responsibility isn't something you choose. It's something you live.**"
+        },
+        {
+          "type": "p",
+          "text": "Growing up in a small town, I was the eldest son in my family and the first graduate. That naturally came with responsibilities from an early age. I learned that if I wanted something, I had to work for it."
+        },
+        {
+          "type": "p",
+          "text": "That mindset shaped everything that followed."
+        }
+      ]
+    },
+    {
+      "id": "responsibility-was-never-optional",
+      "image": "images/02-responsibility-was-never-optional.png",
+      "title": "Responsibility Was Never Optional",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "I started working part-time while I was still in school."
+        },
+        {
+          "type": "p",
+          "text": "Not because I wanted extra spending money, but because I wanted to pay for my own clothes, save for my first bicycle, and reduce the financial burden on my parents. My father worked hard to support my education, often borrowing money to make it possible. I wanted to ensure that the only expense he carried was my tuition."
+        },
+        {
+          "type": "p",
+          "text": "Responsibility wasn't something that arrived after graduation. It became part of my life during my school years."
+        },
+        {
+          "type": "p",
+          "text": "Even today, I carry the same mindset into every project and every team I lead."
+        }
+      ]
+    },
+    {
+      "id": "i-never-walk-away-from-a-challenge",
+      "image": "images/03-never-walk-away-from-a-challenge.png",
+      "title": "I Never Walk Away From a Challenge",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When I completed my 10th standard, my grades were average."
+        },
+        {
+          "type": "p",
+          "text": "Teachers advised me to choose an easier academic path, suggesting Commerce or Textile studies instead of the Science stream."
+        },
+        {
+          "type": "p",
+          "text": "Their reason was simple:"
+        },
+        {
+          "type": "p",
+          "text": "*\"Maths, Physics, and Chemistry will be too difficult for you.\"*"
+        },
+        {
+          "type": "p",
+          "text": "Instead of accepting that advice, I asked one question:"
+        },
+        {
+          "type": "p",
+          "text": "**\"If it's difficult, why shouldn't I try?\"**"
+        },
+        {
+          "type": "p",
+          "text": "So I chose the Science stream."
+        },
+        {
+          "type": "p",
+          "text": "Looking back, that decision says a lot about who I am."
+        },
+        {
+          "type": "p",
+          "text": "I've never looked for the easiest path. I've always been drawn toward challenges because that's where the greatest learning happens."
+        }
+      ]
+    },
+    {
+      "id": "learning-beyond-limitations",
+      "image": "images/04-learning-beyond-limitations.png",
+      "title": "Learning Beyond Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "I completed my entire schooling in a Tamil-medium Government school."
+        },
+        {
+          "type": "p",
+          "text": "When I entered college, everything suddenly changed."
+        },
+        {
+          "type": "p",
+          "text": "Every lecture, textbook, assignment, and conversation was in English."
+        },
+        {
+          "type": "p",
+          "text": "At the time, I struggled with even basic English grammar."
+        },
+        {
+          "type": "p",
+          "text": "The first few months were incredibly difficult."
+        },
+        {
+          "type": "p",
+          "text": "Rather than accepting it as a weakness, I decided to learn."
+        },
+        {
+          "type": "p",
+          "text": "I enrolled in spoken English classes, practiced with friends every day, read *Reader's Digest*, watched English movies, and even practiced speaking aloud alone at night."
+        },
+        {
+          "type": "p",
+          "text": "Within a few months, I successfully cleared every subject in my first semester."
+        },
+        {
+          "type": "p",
+          "text": "That experience taught me something I still believe today:"
+        },
+        {
+          "type": "quote",
+          "text": "**If I'm willing to learn something, I'll keep working until I master it.**"
+        }
+      ]
+    },
+    {
+      "id": "hard-work-is-my-default",
+      "image": "images/05-hard-work-is-my-default.png",
+      "title": "Hard Work Is My Default",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "During college, I worked as a programming instructor while completing my Computer Science degree."
+        },
+        {
+          "type": "p",
+          "text": "The income helped pay for my personal expenses and reduced the financial burden on my family."
+        },
+        {
+          "type": "p",
+          "text": "After graduation, I chose to continue my education by pursuing an MCA at an Anna University-affiliated engineering college."
+        },
+        {
+          "type": "p",
+          "text": "Once again, people advised against it."
+        },
+        {
+          "type": "p",
+          "text": "They believed it would be too difficult."
+        },
+        {
+          "type": "p",
+          "text": "Once again, I chose the harder path."
+        },
+        {
+          "type": "p",
+          "text": "And I graduated with **First Class with Distinction**."
+        }
+      ]
+    },
+    {
+      "id": "my-journey-into-game-development",
+      "image": "images/07-my-journey-into-game-development.png",
+      "title": "My Journey Into Game Development",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Like many developers, I grew up playing games."
+        },
+        {
+          "type": "p",
+          "text": "I still remember spending evenings at a friend's house playing classics like **Mario**, **Dangerous Dave**, and **Need for Speed II**."
+        },
+        {
+          "type": "p",
+          "text": "What fascinated me wasn't just entertainment."
+        },
+        {
+          "type": "p",
+          "text": "I loved the sense of challenge, progression, and accomplishment that games created."
+        },
+        {
+          "type": "p",
+          "text": "I never imagined that one day I'd be building them."
+        },
+        {
+          "type": "p",
+          "text": "After beginning my career as a C++ programmer at Carbonon Tech, an opportunity came up to join a game development team working on an Auto Rickshaw Racing game."
+        },
+        {
+          "type": "p",
+          "text": "I said yes immediately."
+        },
+        {
+          "type": "p",
+          "text": "That single decision changed the direction of my career."
+        }
+      ]
+    },
+    {
+      "id": "building-more-than-games",
+      "image": "images/08-building-more-than-games.png",
+      "title": "Building More Than Games",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Working with my first game engine, Torque, introduced me to an entirely new world."
+        },
+        {
+          "type": "p",
+          "text": "Watching artists build characters, designers shape gameplay, and programmers bring everything to life was fascinating."
+        },
+        {
+          "type": "p",
+          "text": "Later, our entire team joined Gameshastra, one of India's pioneering game development studios."
+        },
+        {
+          "type": "p",
+          "text": "That experience became the foundation of my career."
+        },
+        {
+          "type": "p",
+          "text": "I was fortunate to learn from experienced professionals across engineering, art, design, and QA."
+        },
+        {
+          "type": "p",
+          "text": "One piece of advice from my mentor has stayed with me ever since:"
+        },
+        {
+          "type": "quote",
+          "text": "**\"A great game developer understands the entire journey, from concept to release.\"**"
+        },
+        {
+          "type": "p",
+          "text": "That philosophy shaped how I approached every role afterward."
+        },
+        {
+          "type": "p",
+          "text": "It also explains why, even today, I work closely with Design, Art, QA, Production, and Engineering teams instead of viewing software development in isolation."
+        }
+      ]
+    }
+  ]
+}

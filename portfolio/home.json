@@ -2,11 +2,11 @@
   "hero": {
     "name": "Prakash Angappan",
     "title": "Head of Engineering, Game Development",
-    "summary": "Engineering leader with 17+ years shipping 16+ titles across console, PC, and mobile. I drive technical strategy, LiveOps ready architecture, and predictable delivery across Engineering, Design, and Art, including budgeting, resource planning, and production stability. Recent wins include AI accelerated pipelines, contract expansions, and on time Steam releases.",
+    "summary": "Engineering leader with 19+ years of experience and 16+ games shipped across console, PC, and mobile. I drive technical strategy, LiveOps ready architecture, and predictable delivery across Engineering, Design, and Art, including budgeting, resource planning, and production stability. Recent wins include AI accelerated pipelines, contract expansions, and on time Steam releases.",
     "profile_img": "images/profile.webp",
     "stats": [
-      { "label": "Years Experience", "value": "17+" },
-      { "label": "Shipped Titles", "value": "17+" },
+      { "label": "Years Experience", "value": "19+" },
+      { "label": "Shipped Titles", "value": "16+" },
       { "label": "Engineers Led", "value": "10+" }
     ]
   },

@@ -27,12 +27,8 @@
   }
 
   function gameMark(game) {
-    if (game.image) {
-      return `<img class="played-mark" src="${escapeAttr(game.image)}" alt="" width="48" height="48" loading="lazy" decoding="async">`;
-    }
-    const words = String(game.title || "").replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
-    const initials = ((words[0] || "").slice(0, 1) + (words[1] || words[0] || "").slice(words[1] ? 0 : 1, words[1] ? 1 : 2)).toUpperCase();
-    return `<span class="played-mark" aria-hidden="true">${escapeHtml(initials)}</span>`;
+    if (!game.image) return "";
+    return `<img class="played-mark" src="${escapeAttr(game.image)}" alt="" width="48" height="48" loading="lazy" decoding="async">`;
   }
 
   function gameItem(game) {

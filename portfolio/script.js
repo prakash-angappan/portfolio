@@ -535,13 +535,18 @@
     const platforms = (proj.platforms || []).map((plat) => plat.name).filter(Boolean);
     const tasks = (proj.tasks || []).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
     const trailerMarkup = trailerButton(proj);
-    const trailer = trailerMarkup ? `<div class="detail-trailer">${trailerMarkup}</div>` : "";
+    const art = trailerMarkup
+      ? `<div class="detail-trailer">${trailerMarkup}</div>`
+      : proj.image
+        ? `<div class="detail-art">${projectArt(proj)}</div>`
+        : "";
     const team = showRole && proj.team_size
       ? `<p class="detail-meta"><span>Team</span> ${escapeHtml(proj.team_size)}</p>`
       : "";
 
     return `
-      ${trailer}
+      <button type="button" class="project-detail-close" aria-label="Close project details"></button>
+      ${art}
       <div class="detail-copy">
         <h3>${escapeHtml(proj.title)}</h3>
         ${platforms.length ? `<p class="detail-meta"><span>Platform</span> ${escapeHtml(platforms.join(", "))}</p>` : ""}
@@ -575,23 +580,141 @@
     return `<li><strong>${escapeHtml(title)}:</strong> ${escapeHtml(parts.join(" "))}</li>`;
   }
 
-  function selectProject(panel, slug, options = {}) {
-    const same = panel.dataset.active === slug && panel.classList.contains("has-selection");
+  function motionReduced() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function detailDelay() {
+    return motionReduced() ? 0 : 250;
+  }
+
+  function projectColumnCount(row) {
+    const columns = getComputedStyle(row).gridTemplateColumns.split(" ").filter(Boolean);
+    return Math.max(columns.length, 1);
+  }
+
+  function placeProjectDetail(panel) {
+    const row = panel.querySelector(".project-row");
+    const wrap = panel.querySelector(".project-detail-wrap");
+    const slug = panel.dataset.active;
+    if (!row || !wrap || !slug) return;
+    const chips = [...row.querySelectorAll(".project-chip")];
+    const index = chips.findIndex((chip) => chip.dataset.slug === slug);
+    if (index < 0) return;
+    const columns = projectColumnCount(row);
+    wrap.style.gridRow = String(Math.floor(index / columns) + 2);
+    const column = index % columns;
+    wrap.classList.toggle("is-bridge-start", column === 0);
+    wrap.classList.toggle("is-bridge-end", column === columns - 1);
+    updateProjectBridge(row, wrap, chips[index]);
+  }
+
+  function updateProjectBridge(row, wrap, chip) {
+    const svg = row.querySelector(".project-bridge");
+    const fill = svg?.querySelector(".project-bridge-fill");
+    const line = svg?.querySelector(".project-bridge-line");
+    if (!svg || !fill || !line || !chip) return;
+
+    const rowRect = row.getBoundingClientRect();
+    const chipRect = chip.getBoundingClientRect();
+    const wrapRect = wrap.getBoundingClientRect();
+    const originTop = rowRect.top;
+    const originLeft = rowRect.left;
+    const stroke = 2;
+    const overlap = 2;
+    const seam = 1;
+    const cornerClear = 16;
+    const kappa = 0.5522847498;
+    const width = row.clientWidth;
+    const svgTop = chipRect.bottom - originTop - overlap;
+    const panelOuter = wrapRect.top - originTop - svgTop;
+    const svgHeight = panelOuter + stroke;
+    if (width <= 0 || svgHeight <= 0) return;
+
+    svg.style.top = `${svgTop}px`;
+    svg.style.width = `${width}px`;
+    svg.style.height = `${svgHeight}px`;
+    svg.setAttribute("viewBox", `0 0 ${width} ${svgHeight}`);
+
+    const center = stroke / 2;
+    const baseline = panelOuter + center;
+    const left = chipRect.left - originLeft + center;
+    const right = chipRect.right - originLeft - center;
+    const panelLeft = wrapRect.left - originLeft + center;
+    const panelRight = wrapRect.right - originLeft - center;
+    const wrapLeft = wrapRect.left - originLeft;
+    const edgeStart = wrap.classList.contains("is-bridge-start");
+    const edgeEnd = wrap.classList.contains("is-bridge-end");
+    let radius = Math.min(8, Math.max(4, baseline - 2));
+    if (!edgeStart) {
+      const room = chipRect.left - wrapRect.left - cornerClear - overlap;
+      if (room > 0) radius = Math.min(radius, room);
+    }
+    if (!edgeEnd) {
+      const room = wrapRect.right - chipRect.right - cornerClear - overlap;
+      if (room > 0) radius = Math.min(radius, room);
+    }
+
+    const n = (value) => (Math.round(value * 100) / 100).toString();
+    const strokes = [];
+    const fills = [];
+    const coverBottom = panelOuter + stroke;
+    fills.push(`M ${n(left - center)} ${n(overlap)} H ${n(right + center)} V ${n(coverBottom)} H ${n(left - center)} Z`);
+
+    if (edgeStart) {
+      strokes.push(`M ${n(panelLeft)} 0 V ${n(coverBottom + seam)}`);
+      wrap.style.setProperty("--cut-left", "0px");
+    } else {
+      const yArc = baseline - radius;
+      const xJoin = left - radius;
+      const curve = radius * kappa;
+      strokes.push(`M ${n(left)} 0 V ${n(yArc)} C ${n(left)} ${n(yArc + curve)} ${n(xJoin + curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin - overlap - seam)}`);
+      fills.push(`M ${n(left)} ${n(yArc)} C ${n(left)} ${n(yArc + curve)} ${n(xJoin + curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin - overlap)} V ${n(coverBottom)} H ${n(left)} Z`);
+      wrap.style.setProperty("--cut-left", `${n(Math.max(0, xJoin - overlap - wrapLeft))}px`);
+    }
+
+    if (edgeEnd) {
+      strokes.push(`M ${n(panelRight)} 0 V ${n(coverBottom + seam)}`);
+      wrap.style.setProperty("--cut-right", "0px");
+    } else {
+      const yArc = baseline - radius;
+      const xJoin = right + radius;
+      const curve = radius * kappa;
+      strokes.push(`M ${n(right)} 0 V ${n(yArc)} C ${n(right)} ${n(yArc + curve)} ${n(xJoin - curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin + overlap + seam)}`);
+      fills.push(`M ${n(right)} ${n(yArc)} C ${n(right)} ${n(yArc + curve)} ${n(xJoin - curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin + overlap)} V ${n(coverBottom)} H ${n(right)} Z`);
+      wrap.style.setProperty("--cut-right", `${n(Math.max(0, wrapLeft + wrapRect.width - (xJoin + overlap)))}px`);
+    }
+
+    fill.setAttribute("d", fills.join(" "));
+    line.setAttribute("d", strokes.join(" "));
+  }
+
+  function setSelectedChip(panel, slug) {
     panel.querySelectorAll(".project-chip").forEach((chip) => {
-      const selected = !same && chip.dataset.slug === slug;
+      const selected = slug && chip.dataset.slug === slug;
       chip.classList.toggle("is-selected", selected);
       chip.setAttribute("aria-pressed", selected ? "true" : "false");
     });
+  }
 
-    if (same && !options.force) {
-      panel.classList.remove("has-selection");
-      panel.dataset.active = "";
-      return;
-    }
+  function clearProjectDetail(panel) {
+    panel._detailToken = (panel._detailToken || 0) + 1;
+    panel.classList.remove("has-selection");
+    panel.dataset.active = "";
+    panel.querySelectorAll(".project-chip").forEach((chip) => {
+      chip.classList.remove("is-selected");
+      chip.setAttribute("aria-pressed", "false");
+    });
+    const wrap = panel.querySelector(".project-detail-wrap");
+    if (!wrap) return;
+    wrap.classList.remove("is-open", "is-leaving", "is-shown", "is-bridge-start", "is-bridge-end");
+    wrap.style.gridRow = "";
+  }
 
+  function fillProjectDetail(panel, slug) {
     const proj = panel._projects?.get(slug);
     const detail = panel.querySelector(".project-detail-inner");
-    if (!proj || !detail) return;
+    if (!proj || !detail) return false;
     detail.innerHTML = renderProjectDetail(
       proj.project,
       proj.role,
@@ -599,13 +722,74 @@
       panel.dataset.showRole !== "false"
     );
     bindTrailers(detail);
+    return true;
+  }
+
+  function revealProjectDetail(panel, slug) {
+    const wrap = panel.querySelector(".project-detail-wrap");
+    if (!wrap || !fillProjectDetail(panel, slug)) return;
+    const token = panel._detailToken;
     panel.dataset.active = slug;
     panel.classList.add("has-selection");
-    if (options.scroll) {
-      window.setTimeout(() => {
-        detail.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 400);
+    setSelectedChip(panel, slug);
+    wrap.classList.add("is-shown");
+    wrap.classList.remove("is-leaving");
+    placeProjectDetail(panel);
+    if (motionReduced()) {
+      wrap.classList.add("is-open");
+      return;
     }
+    wrap.classList.remove("is-open");
+    window.requestAnimationFrame(() => {
+      if (panel._detailToken !== token || wrap.classList.contains("is-leaving")) return;
+      wrap.classList.add("is-open");
+    });
+  }
+
+  function selectProject(panel, slug, options = {}) {
+    if (!panel) return;
+    document.querySelectorAll(".company-panel.has-selection").forEach((other) => {
+      if (other !== panel) clearProjectDetail(other);
+    });
+
+    const wrap = panel.querySelector(".project-detail-wrap");
+    const same = panel.dataset.active === slug && panel.classList.contains("has-selection");
+    const token = (panel._detailToken || 0) + 1;
+    panel._detailToken = token;
+
+    if (same && !options.force) {
+      if (!wrap) return;
+      wrap.classList.remove("is-open");
+      wrap.classList.add("is-leaving");
+      window.setTimeout(() => {
+        if (panel._detailToken !== token) return;
+        panel.classList.remove("has-selection");
+        panel.dataset.active = "";
+        setSelectedChip(panel, "");
+        wrap.classList.remove("is-leaving", "is-shown", "is-bridge-start", "is-bridge-end");
+        wrap.style.gridRow = "";
+      }, detailDelay());
+      return;
+    }
+
+    const open = () => {
+      if (panel._detailToken !== token) return;
+      revealProjectDetail(panel, slug);
+      if (options.scroll && wrap) {
+        window.setTimeout(() => {
+          wrap.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "nearest" });
+        }, detailDelay());
+      }
+    };
+
+    if (wrap && panel.classList.contains("has-selection") && !motionReduced()) {
+      wrap.classList.remove("is-open");
+      wrap.classList.add("is-leaving");
+      window.setTimeout(open, detailDelay());
+      return;
+    }
+
+    open();
   }
 
   function renderSoloProject(proj, role, showTasks, showRole = true) {
@@ -648,7 +832,7 @@
           </div>`
         : "";
     const logo = job.logo
-      ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" width="96" height="40" decoding="async">`
+      ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" decoding="async">`
       : "";
     const companyKey = String(job.company || "").toLowerCase();
     const logoClass = /ixie|voidpeak|tentworks|learning yogi|aavega/.test(companyKey)
@@ -661,9 +845,14 @@
     const projectBlock = solo
       ? renderSoloProject(projects[0], job.role || "", job.show_tasks !== false, job.show_role !== false)
       : `<h3 class="project-row-label">Projects</h3>
-            <div class="project-row">${projects.map(renderProjectChip).join("")}</div>
-            <div class="project-detail-wrap">
-              <div class="project-detail-inner"></div>
+            <div class="project-row">${projects.map(renderProjectChip).join("")}
+              <div class="project-detail-wrap">
+                <div class="project-detail-inner"></div>
+              </div>
+              <svg class="project-bridge" aria-hidden="true" focusable="false">
+                <path class="project-bridge-fill"></path>
+                <path class="project-bridge-line"></path>
+              </svg>
             </div>`;
 
     return `
@@ -740,9 +929,18 @@
             openCompany(panel, !panel.classList.contains("is-open"));
             return;
           }
+          const close = event.target.closest(".project-detail-close");
+          if (close) {
+            const panel = close.closest(".company-panel");
+            if (panel?.dataset.active) selectProject(panel, panel.dataset.active);
+            return;
+          }
           const chip = event.target.closest(".project-chip");
           if (!chip) return;
           selectProject(chip.closest(".company-panel"), chip.dataset.slug);
+        });
+        window.addEventListener("resize", () => {
+          document.querySelectorAll(".company-panel.has-selection").forEach(placeProjectDetail);
         });
       }
       isProjectsLoaded = true;

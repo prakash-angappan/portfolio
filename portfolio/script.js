@@ -583,6 +583,16 @@
       chip.setAttribute("aria-pressed", selected ? "true" : "false");
     });
 
+    document.querySelectorAll(".company-panel.has-selection").forEach((other) => {
+      if (other === panel) return;
+      other.classList.remove("has-selection");
+      other.dataset.active = "";
+      other.querySelectorAll(".project-chip").forEach((chip) => {
+        chip.classList.remove("is-selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+    });
+
     if (same && !options.force) {
       panel.classList.remove("has-selection");
       panel.dataset.active = "";
@@ -648,7 +658,7 @@
           </div>`
         : "";
     const logo = job.logo
-      ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" width="96" height="40" decoding="async">`
+      ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" decoding="async">`
       : "";
     const companyKey = String(job.company || "").toLowerCase();
     const logoClass = /ixie|voidpeak|tentworks|learning yogi|aavega/.test(companyKey)

@@ -38,7 +38,6 @@
   --space-lg: 32px;
   --space-xl: 48px;
   --nav-height: 76px;
-  --max-width: 1100px;
   --transition: 0.25s ease;
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-accent: 0 8px 28px rgba(46, 204, 113, 0.18);
@@ -1097,38 +1096,9 @@ button:focus-visible,
   overflow-wrap: break-word;
 }
 
-.project-chip-meta {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  gap: 5px;
-}
-
-.chip-fact {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 56px;
-  flex: 0 0 56px;
-  color: var(--steel);
-  font-size: 0.7rem;
-  line-height: 1.15;
-  font-weight: 560;
-  text-align: center;
-}
-
-.chip-fact img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  background: #f4f7fb;
-  border-radius: 6px;
-  padding: 4px;
-}
-
 .project-solo {
+  --chip-size: 176px;
+  --project-stroke: 2px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -1139,20 +1109,26 @@ button:focus-visible,
 
 .project-solo-top {
   display: grid;
-  grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
 
 .project-solo-art {
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: calc(var(--chip-size) - 12px - (var(--project-stroke) * 2));
+  max-width: 100%;
   min-width: 0;
+  justify-self: start;
 }
 
 .project-solo-shot {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 8px;
   background: #05080f;
@@ -1163,18 +1139,16 @@ button:focus-visible,
   display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   background: #05080f;
+  border-radius: 8px;
 }
 
 .project-solo-copy h3 {
   margin: 0 0 8px;
   font-size: 1.2rem;
   letter-spacing: -0.02em;
-}
-
-.project-solo .project-chip-meta {
-  margin: 10px 0 12px;
 }
 
 .project-solo-links,
@@ -1186,38 +1160,16 @@ button:focus-visible,
   margin-top: 12px;
 }
 
+.project-solo-art .project-solo-links {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: 0;
+}
+
 .project-solo-contributions {
   width: 100%;
   min-width: 0;
-}
-
-.project-solo-art .trailer-launch,
-.project-solo-art iframe {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-.project-solo-trailer.trailer-launch {
-  position: relative;
-  height: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-}
-
-.project-solo-trailer.trailer-launch img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-.project-solo-art iframe {
-  aspect-ratio: 16 / 9;
-  border: 0;
-  background: #05080f;
 }
 
 .project-detail-wrap {
@@ -1336,11 +1288,6 @@ button:focus-visible,
   opacity: 0;
 }
 
-.project-detail-wrap.is-open .project-detail-inner:not(:has(.detail-trailer, .detail-art)),
-.project-detail-wrap.is-leaving .project-detail-inner:not(:has(.detail-trailer, .detail-art)) {
-  grid-template-columns: 1fr;
-}
-
 .project-detail-close {
   position: absolute;
   top: 10px;
@@ -1375,23 +1322,6 @@ button:focus-visible,
   transform: rotate(-45deg);
 }
 
-.detail-art .project-art {
-  width: 100%;
-  height: auto;
-  max-height: 280px;
-  object-fit: contain;
-  border-radius: 8px;
-  background: #05080f;
-}
-
-.detail-trailer {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: #05080f;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
 .detail-copy h3 {
   margin: 0 0 10px;
   font-size: 1.2rem;
@@ -1418,78 +1348,6 @@ button:focus-visible,
 
 .detail-label {
   margin: 0 0 8px;
-}
-
-.detail-trailer .trailer-launch,
-.detail-trailer iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.trailer-launch {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: none;
-  background: #05080f;
-  cursor: pointer;
-  color: inherit;
-}
-
-.trailer-launch img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #05080f;
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
-
-.trailer-launch:hover img,
-.trailer-launch:focus-visible img {
-  filter: brightness(1.12);
-  transform: scale(1.03);
-}
-
-.trailer-launch:focus-visible {
-  outline: 2px solid var(--steel);
-  outline-offset: 3px;
-}
-
-.trailer-launch-label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(7, 17, 28, 0.72);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: background 0.2s ease;
-}
-
-.trailer-launch-label::before {
-  content: "";
-  width: 0;
-  height: 0;
-  margin-left: 3px;
-  border-style: solid;
-  border-width: 8px 0 8px 14px;
-  border-color: transparent transparent transparent #f4f7fb;
-}
-
-.trailer-launch:hover .trailer-launch-label,
-.trailer-launch:focus-visible .trailer-launch-label {
-  background: rgba(31, 157, 106, 0.92);
-  border-color: transparent;
 }
 
 .project-header-row {
@@ -2267,12 +2125,6 @@ button:focus-visible,
   .project-solo-top {
     grid-template-columns: 1fr;
   }
-
-  .project-detail-wrap.is-open .project-detail-inner,
-  .project-detail-wrap.is-leaving .project-detail-inner {
-    grid-template-columns: 1fr;
-    padding-right: 44px;
-  }
 }
 
 @media (max-width: 500px) {
@@ -2353,7 +2205,12 @@ button:focus-visible,
 }
 
 .played-category {
-  margin-top: 28px;
+  margin-top: 22px;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(31, 157, 106, 0.32);
+  border-radius: 12px;
+  background: rgba(16, 28, 44, 0.42);
+  min-width: 0;
 }
 
 .played-category h2,
@@ -2366,7 +2223,12 @@ button:focus-visible,
 }
 
 .played-group {
-  margin-top: 14px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(142, 180, 212, 0.22);
+  border-radius: 10px;
+  background: rgba(7, 17, 28, 0.55);
+  min-width: 0;
 }
 
 .played-group h3 {

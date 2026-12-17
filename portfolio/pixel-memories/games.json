@@ -6,8 +6,8 @@
       "id": "pc",
       "title": "PC Games",
       "groups": [
-        { "id": "classics", "title": "Early games and classics" },
-        { "id": "library", "title": "PC games and multiplayer" }
+        { "id": "classics", "title": "Early Games" },
+        { "id": "library", "title": "PC Games" }
       ]
     },
     { "id": "console", "title": "Console & Handheld Games" }

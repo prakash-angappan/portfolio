@@ -60,10 +60,6 @@
     }, 350);
   }
 
-  function youtubeEmbedUrl(url) {
-    return String(url || "").replace("www.youtube.com", "www.youtube-nocookie.com");
-  }
-
   function projectSlug(title) {
     return String(title || "")
       .toLowerCase()
@@ -179,12 +175,10 @@
         const panel = target.closest(".company-panel");
         if (panel) {
           openCompany(panel, true);
-          if (target.classList.contains("project-solo")) {
-            window.setTimeout(() => {
-              target.scrollIntoView({ behavior: "smooth", block: "start" });
-            }, 400);
-          } else {
+          if (!target.classList.contains("project-solo")) {
             selectProject(panel, slug, { force: true, scroll: true });
+          } else {
+            alignBelowNav(target);
           }
         }
       } else if (attempts > 50) {
@@ -244,11 +238,10 @@
 
   function navigateToProject(projectTitle) {
     pendingProjectTitle = projectTitle;
-    if (location.hash === "#projects") {
-      showPage("projects", { fromHash: true });
-    } else {
-      location.hash = "projects";
+    if (location.hash !== "#projects") {
+      history.pushState(null, "", "#projects");
     }
+    showPage("projects", { fromHash: true });
   }
 
   /* -------------------------------------------------------------------------
@@ -541,23 +534,6 @@
     }).join("");
   }
 
-  function outboundLink(proj) {
-    return linkButtons(proj);
-  }
-
-  function trailerButton(proj, extraClass = "") {
-    const videoId = youtubeId(proj.video);
-    if (!videoId) return "";
-    const poster = proj.image
-      ? proj.image
-      : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-    const classes = extraClass ? `trailer-launch ${extraClass}` : "trailer-launch";
-    return `<button type="button" class="${classes}" data-embed="${escapeAttr(youtubeEmbedUrl(proj.video))}" data-title="${escapeAttr(proj.title)} gameplay video" aria-label="Play ${escapeAttr(proj.title)} trailer">
-            <img src="${escapeAttr(poster)}" alt="" loading="lazy" decoding="async" width="480" height="270">
-            <span class="trailer-launch-label" aria-hidden="true"></span>
-          </button>`;
-  }
-
   function projectArt(proj) {
     if (proj.image) {
       return `<img class="project-art" src="${escapeAttr(proj.image)}" alt="" loading="lazy" decoding="async" width="240" height="135">`;
@@ -617,6 +593,45 @@
 
   function motionReduced() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  let alignToken = 0;
+
+  function navClearance() {
+    const nav = document.querySelector(".top-nav");
+    return Math.round((nav ? nav.getBoundingClientRect().height : 76) + 24);
+  }
+
+  function companySettleDelay() {
+    const body = document.querySelector(".company-body");
+    const seconds = body ? parseFloat(getComputedStyle(body).transitionDuration) || 0 : 0;
+    return Math.round(seconds * 1000) + 40;
+  }
+
+  function alignBelowNav(element) {
+    if (!element) return;
+    const token = ++alignToken;
+    const anchorY = element.getBoundingClientRect().top;
+    const started = performance.now();
+    const limit = companySettleDelay();
+
+    const pin = (now) => {
+      if (token !== alignToken) return;
+      const drift = element.getBoundingClientRect().top - anchorY;
+      if (Math.abs(drift) > 0.5) {
+        window.scrollBy({ top: drift, left: 0, behavior: "instant" });
+      }
+      if (now - started < limit) {
+        window.requestAnimationFrame(pin);
+        return;
+      }
+      const top = element.getBoundingClientRect().top + window.scrollY - navClearance();
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: motionReduced() ? "instant" : "smooth",
+      });
+    };
+    window.requestAnimationFrame(pin);
   }
 
   function detailDelay() {
@@ -830,13 +845,7 @@
     const proj = panel._projects?.get(slug);
     const detail = panel.querySelector(".project-detail-inner");
     if (!proj || !detail) return false;
-    detail.innerHTML = renderProjectDetail(
-      proj.project,
-      proj.role,
-      panel.dataset.showTasks !== "false",
-      panel.dataset.showRole !== "false"
-    );
-    bindTrailers(detail);
+    detail.innerHTML = renderProjectDetail(proj.project);
     return true;
   }
 
@@ -893,10 +902,9 @@
     const open = () => {
       if (panel._detailToken !== token) return;
       revealProjectDetail(panel, slug);
-      if (options.scroll && wrap) {
-        window.setTimeout(() => {
-          wrap.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "nearest" });
-        }, detailDelay());
+      if (options.scroll) {
+        const chip = panel.querySelector(`.project-chip[data-slug="${slug}"]`);
+        alignBelowNav(chip || panel);
       }
     };
 
@@ -930,6 +938,7 @@
         <div class="project-solo-top">
           <div class="project-solo-art">
             ${shot}
+            ${linkRow}
           </div>
           <div class="project-solo-copy">
             <h3>${escapeHtml(proj.title)}</h3>
@@ -938,7 +947,6 @@
             ${proj.desc ? `<p class="project-description">${escapeHtml(proj.desc)}</p>` : ""}
             ${showRole && role ? `<p class="detail-meta"><span>Role</span> ${escapeHtml(role)}</p>` : ""}
             ${team}
-            ${linkRow}
           </div>
         </div>
         ${showTasks && tasks ? `<div class="project-solo-contributions contribution-section"><p class="detail-label">Key contributions</p><ul class="glowing-tasks-list">${tasks}</ul></div>` : ""}
@@ -1027,22 +1035,6 @@
     panel.dataset.showRole = job.show_role === false ? "false" : "true";
   }
 
-  function bindTrailers(root) {
-    root.querySelectorAll(".trailer-launch").forEach((button) => {
-      button.addEventListener("click", () => {
-        const iframe = document.createElement("iframe");
-        const embed = button.dataset.embed || "";
-        const join = embed.includes("?") ? "&" : "?";
-        iframe.src = embed ? `${embed}${join}autoplay=1&rel=0` : "";
-        iframe.title = button.dataset.title || "Gameplay video";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
-        iframe.setAttribute("allowfullscreen", "");
-        button.replaceWith(iframe);
-      });
-    });
-  }
-
   async function loadProjectsData() {
     try {
       const data = await fetchJson("projects.json");
@@ -1054,14 +1046,15 @@
       timelineContainer.querySelectorAll(".company-panel").forEach((panel, index) => {
         bindCompany(panel, jobs[index]);
       });
-      bindTrailers(timelineContainer);
       if (!timelineContainer.dataset.bound) {
         timelineContainer.dataset.bound = "true";
         timelineContainer.addEventListener("click", (event) => {
           const toggle = event.target.closest(".company-toggle");
           if (toggle) {
             const panel = toggle.closest(".company-panel");
-            openCompany(panel, !panel.classList.contains("is-open"));
+            const willOpen = !panel.classList.contains("is-open");
+            openCompany(panel, willOpen);
+            if (willOpen) alignBelowNav(panel);
             return;
           }
           const close = event.target.closest(".project-detail-close");

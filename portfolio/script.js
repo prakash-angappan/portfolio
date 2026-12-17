@@ -363,7 +363,7 @@
 
   function lineIcon(name, className) {
     const paths = LINE_ICONS[name] || LINE_ICONS.user;
-    return `<svg class="${className}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+    return `<svg class="${className}" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   }
 
   const COMPETENCY_ICONS = {
@@ -394,13 +394,17 @@
       .map((proj) => {
         const title = escapeHtml(proj.title);
         const titleAttr = escapeAttr(proj.title);
+        const meta = [proj.platform, proj.technology].filter(Boolean).join(" | ");
+        const metaHtml = meta ? `<span class="featured-meta">${escapeHtml(meta)}</span>` : "";
+        const label = meta ? `View ${proj.title}, ${meta}` : `View ${proj.title} details`;
         return `
-        <button type="button" class="featured-project-card glass-card" data-project-title="${titleAttr}" aria-label="View ${titleAttr} details">
+        <button type="button" class="featured-project-card glass-card" data-project-title="${titleAttr}" aria-label="${escapeAttr(label)}">
           <div class="featured-banner-wrapper">
             <img src="${escapeAttr(proj.image)}" alt="${titleAttr}" loading="lazy" decoding="async" width="480" height="480">
           </div>
           <div class="featured-footer">
-            <span>${title}</span>
+            <span class="featured-title">${title}</span>
+            ${metaHtml}
           </div>
         </button>`;
       })
@@ -491,10 +495,54 @@
     return Boolean(link && /(?:youtube\.com|youtu\.be)/i.test(link.url || ""));
   }
 
+  function projectLinkItems(proj) {
+    const items = [];
+    const primary = proj.link && proj.link.url && proj.link.url !== "#" ? proj.link : null;
+    if (primary) items.push(primary);
+    const id = youtubeId(proj.video);
+    if (id) {
+      const watch = `https://www.youtube.com/watch?v=${id}`;
+      const listed = items.some((item) => item.url === watch || (isYoutubeLink(item) && String(item.url).includes(id)));
+      if (!listed) items.push({ label: "YouTube", url: watch });
+    }
+    if (!items.length) {
+      const fallback = projectLink(proj);
+      if (fallback) items.push(fallback);
+    }
+    return items;
+  }
+
+  function linkIcon(link) {
+    const url = String(link.url || "");
+    const label = String(link.label || "");
+    if (/steampowered\.com/i.test(url) || /^steam$/i.test(label)) return "images/storeicons/cropped/steam.png";
+    if (/play\.google\.com/i.test(url) || /play\s*store/i.test(label)) return "images/storeicons/cropped/google-play.png";
+    if (/apps\.apple\.com/i.test(url) || /app\s*store/i.test(label)) return "images/storeicons/cropped/apple.png";
+    if (/(?:youtube\.com|youtu\.be)/i.test(url) || /youtube/i.test(label)) return "images/storeicons/cropped/youtube.png";
+    if (/ixiegaming\.com/i.test(url) || /ixie/i.test(label)) return "images/storeicons/cropped/ixie.png";
+    return "";
+  }
+
+  function linkButtons(proj) {
+    return projectLinkItems(proj).map((link) => {
+      const label = `View on ${link.label}`;
+      const icon = linkIcon(link);
+      if (!icon) {
+        return `<a class="project-outbound" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}">${escapeHtml(link.label)}</a>`;
+      }
+      const steam = /steam\.png$/i.test(icon);
+      const youtube = /youtube\.png$/i.test(icon);
+      const ixie = /ixie\.png$/i.test(icon);
+      const kind = steam ? " is-framed" : youtube ? " is-youtube" : ixie ? " is-ixie" : "";
+      const text = steam
+        ? `<span>Steam</span>`
+        : `<span class="project-link-label">${escapeHtml(link.label)}</span>`;
+      return `<a class="project-outbound is-store${kind}" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}"><img class="project-link-icon" src="${escapeAttr(icon)}" alt="" width="134" height="40">${text}</a>`;
+    }).join("");
+  }
+
   function outboundLink(proj) {
-    const link = projectLink(proj);
-    if (!link || (youtubeId(proj.video) && isYoutubeLink(link))) return "";
-    return `<a class="project-outbound" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">View on ${escapeHtml(link.label)}</a>`;
+    return linkButtons(proj);
   }
 
   function trailerButton(proj, extraClass = "") {
@@ -531,31 +579,18 @@
       </button>`;
   }
 
-  function renderProjectDetail(proj, role, showTasks = true, showRole = true) {
+  function renderProjectDetail(proj) {
     const platforms = (proj.platforms || []).map((plat) => plat.name).filter(Boolean);
-    const tasks = (proj.tasks || []).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
-    const trailerMarkup = trailerButton(proj);
-    const art = trailerMarkup
-      ? `<div class="detail-trailer">${trailerMarkup}</div>`
-      : proj.image
-        ? `<div class="detail-art">${projectArt(proj)}</div>`
-        : "";
-    const team = showRole && proj.team_size
-      ? `<p class="detail-meta"><span>Team</span> ${escapeHtml(proj.team_size)}</p>`
-      : "";
+    const links = linkButtons(proj);
 
     return `
       <button type="button" class="project-detail-close" aria-label="Close project details"></button>
-      ${art}
       <div class="detail-copy">
         <h3>${escapeHtml(proj.title)}</h3>
         ${platforms.length ? `<p class="detail-meta"><span>Platform</span> ${escapeHtml(platforms.join(", "))}</p>` : ""}
         ${proj.engine ? `<p class="detail-meta"><span>Technology</span> ${escapeHtml(proj.engine)}</p>` : ""}
-        ${showRole && role ? `<p class="detail-meta"><span>Role</span> ${escapeHtml(role)}</p>` : ""}
-        ${team}
         ${proj.desc ? `<p class="project-description">${escapeHtml(proj.desc)}</p>` : ""}
-        ${showTasks && tasks ? `<div class="contribution-section"><p class="detail-label">Key contributions</p><ul class="glowing-tasks-list">${tasks}</ul></div>` : ""}
-        ${outboundLink(proj)}
+        ${links ? `<div class="project-detail-links">${links}</div>` : ""}
       </div>`;
   }
 
@@ -585,12 +620,30 @@
   }
 
   function detailDelay() {
-    return motionReduced() ? 0 : 250;
+    return motionReduced() ? 0 : 200;
   }
 
   function projectColumnCount(row) {
     const columns = getComputedStyle(row).gridTemplateColumns.split(" ").filter(Boolean);
     return Math.max(columns.length, 1);
+  }
+
+  function resetDetailPlacement(panel) {
+    const row = panel.querySelector(".project-row");
+    const wrap = panel.querySelector(".project-detail-wrap");
+    row?.classList.remove("is-beside");
+    panel.querySelectorAll(".project-chip").forEach((chip) => {
+      chip.style.gridRow = "";
+      chip.style.gridColumn = "";
+      chip.style.height = "";
+    });
+    if (!wrap) return;
+    wrap.classList.remove("is-beside", "is-beside-tall");
+    wrap.style.gridRow = "";
+    wrap.style.gridColumn = "";
+    wrap.style.width = "";
+    wrap.style.height = "";
+    wrap.style.marginLeft = "";
   }
 
   function placeProjectDetail(panel) {
@@ -602,11 +655,52 @@
     const index = chips.findIndex((chip) => chip.dataset.slug === slug);
     if (index < 0) return;
     const columns = projectColumnCount(row);
-    wrap.style.gridRow = String(Math.floor(index / columns) + 2);
-    const column = index % columns;
-    wrap.classList.toggle("is-bridge-start", column === 0);
-    wrap.classList.toggle("is-bridge-end", column === columns - 1);
-    updateProjectBridge(row, wrap, chips[index]);
+    const rowStart = Math.floor(index / columns) * columns;
+    const rowCount = Math.min(columns, chips.length - rowStart);
+    const chip = chips[index];
+    const gap = parseFloat(getComputedStyle(row).getPropertyValue("--project-gap")) || 12;
+    const remaining = row.clientWidth - chip.offsetWidth - gap;
+    const beside = rowCount === 1 && columns > 1 && remaining >= 340;
+    const chipRow = Math.floor(index / columns) + 1;
+
+    chips.forEach((item) => {
+      item.style.gridRow = "";
+      item.style.gridColumn = "";
+      item.style.height = "";
+    });
+    row.classList.toggle("is-beside", beside);
+    wrap.classList.toggle("is-beside", beside);
+
+    if (beside) {
+      const stroke = 2;
+      chip.style.gridRow = String(chipRow);
+      chip.style.gridColumn = "1";
+      wrap.style.gridRow = String(chipRow);
+      wrap.style.gridColumn = "2 / -1";
+      wrap.style.marginLeft = `${-(gap + stroke)}px`;
+      wrap.style.width = `${remaining + gap + stroke}px`;
+    } else {
+      wrap.style.height = "";
+      wrap.style.gridColumn = "1 / -1";
+      wrap.style.marginLeft = "0px";
+      wrap.style.gridRow = String(chipRow + 1);
+      const rowWidth = row.clientWidth;
+      if (wrap.style.width !== `${rowWidth}px`) wrap.style.width = `${rowWidth}px`;
+    }
+
+    wrap.classList.remove("is-beside-tall");
+    updateProjectBridge(row, wrap, chip);
+    watchProjectBridge(panel);
+  }
+
+  function watchProjectBridge(panel) {
+    const wrap = panel.querySelector(".project-detail-wrap");
+    if (!wrap || wrap._bridgeWatch) return;
+    wrap._bridgeWatch = new ResizeObserver(() => {
+      if (!panel.classList.contains("has-selection")) return;
+      placeProjectDetail(panel);
+    });
+    wrap._bridgeWatch.observe(wrap);
   }
 
   function updateProjectBridge(row, wrap, chip) {
@@ -614,79 +708,100 @@
     const fill = svg?.querySelector(".project-bridge-fill");
     const line = svg?.querySelector(".project-bridge-line");
     if (!svg || !fill || !line || !chip) return;
+    if (row.classList.contains("is-beside")) {
+      line.setAttribute("d", "");
+      fill.setAttribute("d", "");
+      return;
+    }
 
     const rowRect = row.getBoundingClientRect();
     const chipRect = chip.getBoundingClientRect();
     const wrapRect = wrap.getBoundingClientRect();
-    const originTop = rowRect.top;
-    const originLeft = rowRect.left;
+    const width = row.clientWidth;
     const stroke = 2;
     const overlap = 2;
-    const seam = 1;
-    const cornerClear = 16;
+    const s = stroke / 2;
     const kappa = 0.5522847498;
-    const width = row.clientWidth;
-    const svgTop = chipRect.bottom - originTop - overlap;
-    const panelOuter = wrapRect.top - originTop - svgTop;
-    const svgHeight = panelOuter + stroke;
-    if (width <= 0 || svgHeight <= 0) return;
+    const gap = Math.max(0, wrapRect.top - chipRect.bottom);
+    const height = wrapRect.bottom - chipRect.bottom + overlap;
+    const top = chipRect.bottom - rowRect.top - overlap;
+    if (width <= 0 || wrapRect.height < 4 || height <= overlap) {
+      line.setAttribute("d", "");
+      fill.setAttribute("d", "");
+      return;
+    }
 
-    svg.style.top = `${svgTop}px`;
+    svg.style.left = "0px";
+    svg.style.top = `${top}px`;
     svg.style.width = `${width}px`;
-    svg.style.height = `${svgHeight}px`;
-    svg.setAttribute("viewBox", `0 0 ${width} ${svgHeight}`);
+    svg.style.height = `${height}px`;
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
-    const center = stroke / 2;
-    const baseline = panelOuter + center;
-    const left = chipRect.left - originLeft + center;
-    const right = chipRect.right - originLeft - center;
-    const panelLeft = wrapRect.left - originLeft + center;
-    const panelRight = wrapRect.right - originLeft - center;
-    const wrapLeft = wrapRect.left - originLeft;
-    const edgeStart = wrap.classList.contains("is-bridge-start");
-    const edgeEnd = wrap.classList.contains("is-bridge-end");
-    let radius = Math.min(8, Math.max(4, baseline - 2));
-    if (!edgeStart) {
-      const room = chipRect.left - wrapRect.left - cornerClear - overlap;
-      if (room > 0) radius = Math.min(radius, room);
-    }
-    if (!edgeEnd) {
-      const room = wrapRect.right - chipRect.right - cornerClear - overlap;
-      if (room > 0) radius = Math.min(radius, room);
-    }
+    const panelTop = overlap + gap;
+    const corner = Math.min(14, Math.max(4, wrapRect.height / 2 - 2));
+    const rc = Math.max(2, corner - s);
+    const ck = rc * kappa;
+    const T = panelTop + s;
+    const B = panelTop + wrapRect.height - s;
+    const left = chipRect.left - rowRect.left + s;
+    const right = chipRect.right - rowRect.left - s;
+    const panelL = wrapRect.left - rowRect.left + s;
+    const panelR = wrapRect.right - rowRect.left - s;
+    const edgeStart = chipRect.left - wrapRect.left <= 2;
+    const edgeEnd = wrapRect.right - chipRect.right <= 2;
+    wrap.classList.toggle("is-bridge-start", edgeStart);
+    wrap.classList.toggle("is-bridge-end", edgeEnd);
 
+    let join = Math.min(10, Math.max(6, T - 4));
+    if (!edgeStart) join = Math.min(join, Math.max(6, left - panelL - rc));
+    if (!edgeEnd) join = Math.min(join, Math.max(6, panelR - right - rc));
+    const jk = join * kappa;
     const n = (value) => (Math.round(value * 100) / 100).toString();
-    const strokes = [];
-    const fills = [];
-    const coverBottom = panelOuter + stroke;
-    fills.push(`M ${n(left - center)} ${n(overlap)} H ${n(right + center)} V ${n(coverBottom)} H ${n(left - center)} Z`);
+    const L = (x, y) => `L ${n(x)} ${n(y)}`;
+    const C = (a, b, c, d, e, f) => `C ${n(a)} ${n(b)} ${n(c)} ${n(d)} ${n(e)} ${n(f)}`;
+    const commands = [`M ${n(edgeStart ? panelL : left)} 0`];
 
-    if (edgeStart) {
-      strokes.push(`M ${n(panelLeft)} 0 V ${n(coverBottom + seam)}`);
-      wrap.style.setProperty("--cut-left", "0px");
-    } else {
-      const yArc = baseline - radius;
-      const xJoin = left - radius;
-      const curve = radius * kappa;
-      strokes.push(`M ${n(left)} 0 V ${n(yArc)} C ${n(left)} ${n(yArc + curve)} ${n(xJoin + curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin - overlap - seam)}`);
-      fills.push(`M ${n(left)} ${n(yArc)} C ${n(left)} ${n(yArc + curve)} ${n(xJoin + curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin - overlap)} V ${n(coverBottom)} H ${n(left)} Z`);
-      wrap.style.setProperty("--cut-left", `${n(Math.max(0, xJoin - overlap - wrapLeft))}px`);
+    if (!edgeStart) {
+      const yArc = T - join;
+      const xJoin = left - join;
+      commands.push(L(left, yArc));
+      commands.push(C(left, yArc + jk, xJoin + jk, T, xJoin, T));
+      commands.push(L(panelL + rc, T));
+      commands.push(C(panelL + rc - ck, T, panelL, T + rc - ck, panelL, T + rc));
     }
+
+    commands.push(L(panelL, B - rc));
+    commands.push(C(panelL, B - rc + ck, panelL + rc - ck, B, panelL + rc, B));
+    commands.push(L(panelR - rc, B));
+    commands.push(C(panelR - rc + ck, B, panelR, B - rc + ck, panelR, B - rc));
 
     if (edgeEnd) {
-      strokes.push(`M ${n(panelRight)} 0 V ${n(coverBottom + seam)}`);
-      wrap.style.setProperty("--cut-right", "0px");
+      commands.push(L(panelR, 0));
     } else {
-      const yArc = baseline - radius;
-      const xJoin = right + radius;
-      const curve = radius * kappa;
-      strokes.push(`M ${n(right)} 0 V ${n(yArc)} C ${n(right)} ${n(yArc + curve)} ${n(xJoin - curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin + overlap + seam)}`);
-      fills.push(`M ${n(right)} ${n(yArc)} C ${n(right)} ${n(yArc + curve)} ${n(xJoin - curve)} ${n(baseline)} ${n(xJoin)} ${n(baseline)} H ${n(xJoin + overlap)} V ${n(coverBottom)} H ${n(right)} Z`);
-      wrap.style.setProperty("--cut-right", `${n(Math.max(0, wrapLeft + wrapRect.width - (xJoin + overlap)))}px`);
+      const yArc = T - join;
+      const xJoin = right + join;
+      commands.push(L(panelR, T + rc));
+      commands.push(C(panelR, T + rc - ck, panelR - rc + ck, T, panelR - rc, T));
+      commands.push(L(xJoin, T));
+      commands.push(C(xJoin - jk, T, right, yArc + jk, right, yArc));
+      commands.push(L(right, 0));
     }
 
+    line.setAttribute("d", commands.join(" "));
+
+    const cover = panelTop + stroke;
+    const fills = [`M ${n(edgeStart ? panelL : left - s)} ${n(overlap)} H ${n(edgeEnd ? panelR : right + s)} V ${n(cover)} H ${n(edgeStart ? panelL : left - s)} Z`];
+    if (!edgeStart) {
+      const yArc = T - join;
+      const xJoin = left - join;
+      fills.push(`M ${n(left)} ${n(yArc)} ${C(left, yArc + jk, xJoin + jk, T, xJoin, T)} L ${n(xJoin)} ${n(cover)} L ${n(left)} ${n(cover)} Z`);
+    }
+    if (!edgeEnd) {
+      const yArc = T - join;
+      const xJoin = right + join;
+      fills.push(`M ${n(right)} ${n(yArc)} ${C(right, yArc + jk, xJoin - jk, T, xJoin, T)} L ${n(xJoin)} ${n(cover)} L ${n(right)} ${n(cover)} Z`);
+    }
     fill.setAttribute("d", fills.join(" "));
-    line.setAttribute("d", strokes.join(" "));
   }
 
   function setSelectedChip(panel, slug) {
@@ -708,7 +823,7 @@
     const wrap = panel.querySelector(".project-detail-wrap");
     if (!wrap) return;
     wrap.classList.remove("is-open", "is-leaving", "is-shown", "is-bridge-start", "is-bridge-end");
-    wrap.style.gridRow = "";
+    resetDetailPlacement(panel);
   }
 
   function fillProjectDetail(panel, slug) {
@@ -753,11 +868,14 @@
     });
 
     const wrap = panel.querySelector(".project-detail-wrap");
-    const same = panel.dataset.active === slug && panel.classList.contains("has-selection");
+    const showing = panel.dataset.active === slug
+      && wrap
+      && wrap.classList.contains("is-open")
+      && !wrap.classList.contains("is-leaving");
     const token = (panel._detailToken || 0) + 1;
     panel._detailToken = token;
 
-    if (same && !options.force) {
+    if (showing && !options.force) {
       if (!wrap) return;
       wrap.classList.remove("is-open");
       wrap.classList.add("is-leaving");
@@ -767,7 +885,7 @@
         panel.dataset.active = "";
         setSelectedChip(panel, "");
         wrap.classList.remove("is-leaving", "is-shown", "is-bridge-start", "is-bridge-end");
-        wrap.style.gridRow = "";
+        resetDetailPlacement(panel);
       }, detailDelay());
       return;
     }
@@ -795,27 +913,35 @@
   function renderSoloProject(proj, role, showTasks, showRole = true) {
     const slug = projectSlug(proj.title);
     const tasks = (proj.tasks || []).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
-    const trailer = trailerButton(proj, "project-solo-trailer");
-    const art = trailer || projectArt(proj);
+    const links = projectLinkItems(proj);
+    const art = projectArt(proj);
+    const shot = links.length
+      ? `<a class="project-solo-shot" href="${escapeAttr(links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeAttr(proj.title)} on ${escapeAttr(links[0].label)}">${art}</a>`
+      : `<div class="project-solo-shot">${art}</div>`;
     const team = showRole && proj.team_size
       ? `<p class="detail-meta"><span>Team</span> ${escapeHtml(proj.team_size)}</p>`
+      : "";
+    const linkRow = links.length
+      ? `<div class="project-solo-links">${linkButtons(proj)}</div>`
       : "";
 
     return `
       <article class="project-solo" id="project-${slug}">
-        <div class="project-solo-art">
-          ${art}
+        <div class="project-solo-top">
+          <div class="project-solo-art">
+            ${shot}
+          </div>
+          <div class="project-solo-copy">
+            <h3>${escapeHtml(proj.title)}</h3>
+            ${(proj.platforms || []).length ? `<p class="detail-meta"><span>Platform</span> ${escapeHtml((proj.platforms || []).map((plat) => plat.name).filter(Boolean).join(", "))}</p>` : ""}
+            ${proj.engine ? `<p class="detail-meta"><span>Technology</span> ${escapeHtml(proj.engine)}</p>` : ""}
+            ${proj.desc ? `<p class="project-description">${escapeHtml(proj.desc)}</p>` : ""}
+            ${showRole && role ? `<p class="detail-meta"><span>Role</span> ${escapeHtml(role)}</p>` : ""}
+            ${team}
+            ${linkRow}
+          </div>
         </div>
-        <div class="project-solo-copy">
-          <h3>${escapeHtml(proj.title)}</h3>
-          ${(proj.platforms || []).length ? `<p class="detail-meta"><span>Platform</span> ${escapeHtml((proj.platforms || []).map((plat) => plat.name).filter(Boolean).join(", "))}</p>` : ""}
-          ${proj.engine ? `<p class="detail-meta"><span>Technology</span> ${escapeHtml(proj.engine)}</p>` : ""}
-          ${proj.desc ? `<p class="project-description">${escapeHtml(proj.desc)}</p>` : ""}
-          ${showRole && role ? `<p class="detail-meta"><span>Role</span> ${escapeHtml(role)}</p>` : ""}
-          ${team}
-          ${showTasks && tasks ? `<div class="contribution-section"><p class="detail-label">Key contributions</p><ul class="glowing-tasks-list">${tasks}</ul></div>` : ""}
-          ${outboundLink(proj) ? `<div class="project-solo-links">${outboundLink(proj)}</div>` : ""}
-        </div>
+        ${showTasks && tasks ? `<div class="project-solo-contributions contribution-section"><p class="detail-label">Key contributions</p><ul class="glowing-tasks-list">${tasks}</ul></div>` : ""}
       </article>`;
   }
 
@@ -831,15 +957,20 @@
             ${responsibilities ? `<ul class="responsibility-list">${responsibilities}</ul>` : ""}
           </div>`
         : "";
-    const logo = job.logo
-      ? `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" decoding="async">`
-      : "";
     const companyKey = String(job.company || "").toLowerCase();
-    const logoClass = /ixie|voidpeak|tentworks|learning yogi|aavega/.test(companyKey)
-      ? " logo-wide"
-      : /dhruva|gameshastra/.test(companyKey)
-        ? " logo-mark"
-        : "";
+    const clipLogo = /learning yogi|aavega|dhruva|gameshastra/.test(companyKey);
+    const logo = job.logo
+      ? clipLogo
+        ? `<span class="company-logo-slot"><span class="company-logo-clip"><img class="company-logo" src="${escapeAttr(job.logo)}" alt="" decoding="async"></span></span>`
+        : `<img class="company-logo" src="${escapeAttr(job.logo)}" alt="" decoding="async">`
+      : "";
+    const logoClass = /ixie/.test(companyKey)
+      ? " logo-wide logo-ixie"
+      : /voidpeak|tentworks|learning yogi|aavega/.test(companyKey)
+        ? " logo-wide"
+        : /dhruva|gameshastra/.test(companyKey)
+          ? " logo-mark"
+          : "";
     const projects = job.projects || [];
     const solo = projects.length === 1;
     const projectBlock = solo
@@ -870,7 +1001,11 @@
               ${job.kiosk_note ? `<span class="company-kiosk-note">${escapeHtml(job.kiosk_note)}</span>` : ""}
             </span>
           </span>
-          <span class="company-chevron" aria-hidden="true"></span>
+          <span class="company-chevron" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <path d="M7 12.5 L16 21.5 L25 12.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
         </button>
         </h2>
         <div class="company-body" id="company-body-${slug}"${open ? "" : " inert"}>
@@ -941,6 +1076,27 @@
         });
         window.addEventListener("resize", () => {
           document.querySelectorAll(".company-panel.has-selection").forEach(placeProjectDetail);
+        });
+        let pointerDownTarget = null;
+        document.addEventListener("pointerdown", (event) => {
+          pointerDownTarget = event.target;
+        }, true);
+        document.addEventListener("click", (event) => {
+          const started = pointerDownTarget;
+          pointerDownTarget = null;
+          if (!started || event.button !== 0) return;
+          const ended = event.target;
+          document.querySelectorAll(".company-panel.has-selection").forEach((panel) => {
+            const wrap = panel.querySelector(".project-detail-wrap");
+            if (!wrap?.classList.contains("is-open") || wrap.classList.contains("is-leaving")) return;
+            const row = panel.querySelector(".project-row");
+            if ((row && row.contains(started)) || (row && row.contains(ended))) return;
+            if (panel.dataset.active) selectProject(panel, panel.dataset.active);
+          });
+          document.querySelectorAll(".company-panel.is-open").forEach((panel) => {
+            if (panel.contains(started) || panel.contains(ended)) return;
+            openCompany(panel, false);
+          });
         });
       }
       isProjectsLoaded = true;

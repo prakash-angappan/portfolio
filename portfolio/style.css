@@ -186,10 +186,42 @@ body.view-contact .main-bg {
 }
 
 .container {
-  max-width: var(--max-width);
+  width: 92%;
+  max-width: none;
   margin: var(--space-lg) auto;
   padding: 0 var(--space-md);
-  width: 100%;
+}
+
+body.view-home #hero-summary,
+body.view-contact #hero-summary {
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 94%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    width: min(1150px, 100%);
+    max-width: 1150px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    width: min(1250px, 100%);
+    max-width: 1250px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .container {
+    width: min(1350px, 100%);
+    max-width: 1350px;
+  }
 }
 
 .page-section.is-hidden {
